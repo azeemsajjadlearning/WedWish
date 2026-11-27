@@ -21,7 +21,7 @@ const startServer = async () => {
       console.warn('Auto-seed check note:', seedErr.message);
     }
 
-    const PORT = env.PORT || 5000;
+    const PORT = env.PORT || 5001;
     server = app.listen(PORT, () => {
       console.log(`\n======================================================`);
       console.log(`  💍 WedWish SaaS Multi-Tenant Platform Server Running `);

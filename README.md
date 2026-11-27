@@ -102,7 +102,7 @@ Default `.env` files are automatically generated:
 
 **Server Configuration (`server/.env`)**:
 ```env
-PORT=5000
+PORT=5001
 NODE_ENV=development
 CLIENT_URL=http://localhost:5173
 
@@ -126,7 +126,7 @@ ADMIN_PHONE=+919876543210
 
 **Client Configuration (`client/.env`)**:
 ```env
-VITE_API_URL=http://localhost:5000/api/v1
+VITE_API_URL=http://localhost:5001/api/v1
 ```
 
 ### 3. Database Seeding
@@ -141,7 +141,7 @@ npm run dev
 ```
 
 - **Frontend**: http://localhost:5173
-- **Backend API**: http://localhost:5000/api/v1/health
+- **Backend API**: http://localhost:5001/api/v1/health
 
 ---
 
