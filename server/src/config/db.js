@@ -4,10 +4,18 @@ const env = require('./env');
 let memServer = null;
 
 const connectDB = async () => {
+  // If already connected, reuse existing mongoose connection (essential for serverless)
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
+  }
+
   let uri = env.MONGODB_URI;
 
   try {
     if (!uri) {
+      if (process.env.NODE_ENV === 'production') {
+        throw new Error('MONGODB_URI is required in production environment.');
+      }
       console.log('ℹ️  No MONGODB_URI provided. Starting in-memory MongoDB server for development/testing...');
       const { MongoMemoryServer } = require('mongodb-memory-server');
       memServer = await MongoMemoryServer.create();
