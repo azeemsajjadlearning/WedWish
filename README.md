@@ -77,11 +77,11 @@ Every couple can independently sign up, design personalized wedding registry web
 
 ### Backend
 - **Runtime**: Node.js & Express.js
-- **Database**: MongoDB Atlas via Mongoose (with in-memory MongoDB dev/test fallback)
+- **Database**: MongoDB Atlas via Mongoose (with automated in-memory MongoDB dev/test fallback)
 - **Authentication**: JWT (short-lived access tokens + refresh tokens), HTTP-only cookies, bcryptjs
 - **Security**: Helmet, Express Rate Limit, CORS, input sanitization
-- **File Uploads**: Multer with local disk storage and Cloudinary support
-- **Emails**: Nodemailer with Ethereal development mailer and SMTP support
+- **Images**: Direct image URLs with curated presets and instant preview (no storage dependencies)
+- **Emails**: Nodemailer with Gmail service integration
 - **Testing**: Jest, Supertest, mongodb-memory-server
 
 ---
@@ -112,6 +112,10 @@ MONGODB_URI=
 JWT_SECRET=wedwish_super_secret_jwt_access_key_2026_production_grade
 JWT_REFRESH_SECRET=wedwish_super_secret_jwt_refresh_key_2026_production_grade
 COOKIE_SECRET=wedwish_cookie_signing_secret_hash_987654321
+
+# Gmail Service
+EMAIL_FROM=wahwahproductionhouse@gmail.com
+EMAIL_PASSWORD=kngj ylri yipl nwyn
 
 # Admin Setup
 ADMIN_NAME="WedWish Platform Admin"
