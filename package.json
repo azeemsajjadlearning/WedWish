@@ -1,0 +1,35 @@
+{
+  "name": "wedwish-monorepo",
+  "version": "1.0.0",
+  "description": "WedWish - Multi-Tenant Wedding Gift Registry SaaS Platform",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"bgBlue.bold,bgMagenta.bold\" \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "start": "npm run start --workspace=server",
+    "build": "npm run build --workspace=shared && npm run build --workspace=client && npm run build --workspace=server",
+    "build:client": "npm run build --workspace=client",
+    "build:server": "npm run build --workspace=server",
+    "preview": "npm run preview --workspace=client",
+    "seed": "npm run seed --workspace=server",
+    "test": "npm run test --workspace=server",
+    "lint": "npm run lint --workspace=client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "keywords": [
+    "wedding-registry",
+    "saas",
+    "multi-tenant",
+    "react",
+    "express",
+    "mongodb"
+  ],
+  "author": "WedWish Team",
+  "license": "MIT"
+}
