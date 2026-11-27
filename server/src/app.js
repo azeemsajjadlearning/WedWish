@@ -3,7 +3,6 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const cookieParser = require('cookie-parser');
-const path = require('path');
 const routes = require('./routes');
 const errorHandler = require('./middleware/errorHandler');
 const env = require('./config/env');
@@ -17,7 +16,7 @@ app.use(
   })
 );
 
-// CORS configuration: Support both development and production origins
+// CORS configuration: Support development and production origins
 const allowedOrigins = [
   env.CLIENT_URL,
   'http://localhost:5173',
@@ -28,39 +27,26 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps, curl, postman)
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
-        callback(null, true); // Permissive in dev, or specify strict origins
+        callback(null, true);
       }
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'x-razorpay-signature', 'x-razorpay-event-id'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
   })
 );
 
-// Preserve raw body for webhook verification
-app.use(
-  express.json({
-    verify: (req, res, buf) => {
-      req.rawBody = buf.toString();
-    },
-    limit: '10mb',
-  })
-);
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(express.json({ limit: '2mb' }));
+app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.use(cookieParser(env.COOKIE_SECRET));
 
 // Logging
 if (env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
-
-// Static directory for uploaded files (dev/fallback storage)
-const uploadsPath = path.resolve(__dirname, '../uploads');
-app.use('/uploads', express.static(uploadsPath));
 
 // API version 1 routes
 app.use('/api/v1', routes);

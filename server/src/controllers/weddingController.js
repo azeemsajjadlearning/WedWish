@@ -216,39 +216,6 @@ const togglePublish = async (req, res, next) => {
   }
 };
 
-const uploadCover = async (req, res, next) => {
-  try {
-    if (!req.file) {
-      return res.status(400).json({
-        success: false,
-        error: 'No image file uploaded.',
-      });
-    }
-
-    const { isCloudinaryConfigured, cloudinary } = require('../config/cloudinary');
-    let imageUrl = '';
-
-    if (isCloudinaryConfigured) {
-      const result = await cloudinary.uploader.upload(req.file.path, {
-        folder: 'wedwish/covers',
-      });
-      imageUrl = result.secure_url;
-    } else {
-      imageUrl = `/uploads/${req.file.filename}`;
-    }
-
-    return res.status(200).json({
-      success: true,
-      message: 'Cover image uploaded successfully.',
-      data: {
-        imageUrl,
-      },
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
 /**
  * Public wedding registry lookup
  * Increments view count and returns public fields only.
@@ -295,6 +262,5 @@ module.exports = {
   getMyWedding,
   updateMyWedding,
   togglePublish,
-  uploadCover,
   getPublicWedding,
 };

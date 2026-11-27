@@ -5,7 +5,6 @@ const giftController = require('../controllers/giftController');
 const { authenticate } = require('../middleware/auth');
 const { resolveTenant, resolvePublicTenant } = require('../middleware/tenant');
 const { claimLimiter } = require('../middleware/rateLimiter');
-const upload = require('../middleware/upload');
 
 // Onboarding: create new wedding tenant workspace
 router.post('/onboarding', authenticate, weddingController.completeOnboarding);
@@ -14,7 +13,6 @@ router.post('/onboarding', authenticate, weddingController.completeOnboarding);
 router.get('/me', authenticate, resolveTenant, weddingController.getMyWedding);
 router.put('/me', authenticate, resolveTenant, weddingController.updateMyWedding);
 router.put('/me/publish', authenticate, resolveTenant, weddingController.togglePublish);
-router.post('/upload-cover', authenticate, resolveTenant, upload.single('cover'), weddingController.uploadCover);
 
 // Public wedding registry endpoints
 router.get('/:slug', resolvePublicTenant, weddingController.getPublicWedding);

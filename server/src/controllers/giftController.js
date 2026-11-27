@@ -363,39 +363,6 @@ const releaseClaim = async (req, res, next) => {
   }
 };
 
-const uploadGiftImage = async (req, res, next) => {
-  try {
-    if (!req.file) {
-      return res.status(400).json({
-        success: false,
-        error: 'No image file uploaded.',
-      });
-    }
-
-    const { isCloudinaryConfigured, cloudinary } = require('../config/cloudinary');
-    let imageUrl = '';
-
-    if (isCloudinaryConfigured) {
-      const result = await cloudinary.uploader.upload(req.file.path, {
-        folder: 'wedwish/gifts',
-      });
-      imageUrl = result.secure_url;
-    } else {
-      imageUrl = `/uploads/${req.file.filename}`;
-    }
-
-    return res.status(200).json({
-      success: true,
-      message: 'Gift image uploaded successfully.',
-      data: {
-        imageUrl,
-      },
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
 module.exports = {
   getPublicGifts,
   claimGift,
@@ -404,5 +371,4 @@ module.exports = {
   updateGift,
   deleteGift,
   releaseClaim,
-  uploadGiftImage,
 };
