@@ -72,16 +72,16 @@ const completeOnboarding = async (req, res, next) => {
       status: 'active',
     });
 
-    // If a first gift was provided during onboarding, create it
-    if (firstGift && firstGift.title) {
+    // If a first gift was provided during onboarding, create it (only title and category are required)
+    if (firstGift && firstGift.title && firstGift.title.trim()) {
       await GiftItem.create({
         tenant: newTenant._id,
         title: firstGift.title.trim(),
-        category: firstGift.category || 'Kitchen & Dining',
-        estimatedPrice: Number(firstGift.estimatedPrice) || 0,
-        productLink: firstGift.productLink || '',
+        category: firstGift.category || 'Other',
+        estimatedPrice: firstGift.estimatedPrice ? Number(firstGift.estimatedPrice) || 0 : 0,
+        productLink: firstGift.productLink ? firstGift.productLink.trim() : '',
         imageUrl: firstGift.imageUrl || undefined,
-        notes: firstGift.notes || '',
+        notes: firstGift.notes ? firstGift.notes.trim() : '',
       });
     }
 

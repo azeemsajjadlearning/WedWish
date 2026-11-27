@@ -212,12 +212,19 @@ const createGift = async (req, res, next) => {
       });
     }
 
+    if (!category || !category.trim()) {
+      return res.status(400).json({
+        success: false,
+        error: 'Category is required.',
+      });
+    }
+
     const gift = await GiftItem.create({
       tenant: tenant._id,
       title: title.trim(),
-      category: category || 'Other',
+      category: category.trim(),
       description: description ? description.trim() : '',
-      estimatedPrice: Number(estimatedPrice) || 0,
+      estimatedPrice: estimatedPrice ? Number(estimatedPrice) || 0 : 0,
       currency: currency || 'INR',
       productLink: productLink ? productLink.trim() : '',
       notes: notes ? notes.trim() : '',

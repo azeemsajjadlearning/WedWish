@@ -107,14 +107,33 @@ export const GiftManagerPage = () => {
 
   const handleSaveGift = async (e) => {
     e.preventDefault();
+    if (!formData.title?.trim()) {
+      toast.error('Gift title is required.');
+      return;
+    }
+    if (!formData.category?.trim()) {
+      toast.error('Category is required.');
+      return;
+    }
     setFormLoading(true);
 
     try {
+      const payload = {
+        ...formData,
+        title: formData.title.trim(),
+        category: formData.category,
+        estimatedPrice: formData.estimatedPrice ? Number(formData.estimatedPrice) : 0,
+        productLink: formData.productLink?.trim() || '',
+        description: formData.description?.trim() || '',
+        notes: formData.notes?.trim() || '',
+        imageUrl: formData.imageUrl?.trim() || undefined,
+      };
+
       if (editingGift) {
-        await apiClient.put(`/gifts/${editingGift._id}`, formData);
+        await apiClient.put(`/gifts/${editingGift._id}`, payload);
         toast.success('Gift updated successfully!');
       } else {
-        await apiClient.post('/gifts', formData);
+        await apiClient.post('/gifts', payload);
         toast.success('Gift added to registry!');
       }
       setModalOpen(false);
@@ -254,11 +273,13 @@ export const GiftManagerPage = () => {
                       {gift.isClaimed ? 'Claimed' : 'Available'}
                     </Badge>
                   </div>
-                  <div className="absolute top-3 right-3">
-                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/90 backdrop-blur-sm text-burgundy-900 shadow-sm border border-champagne-200">
-                      ₹{gift.estimatedPrice.toLocaleString('en-IN')}
-                    </span>
-                  </div>
+                  {Number(gift.estimatedPrice) > 0 && (
+                    <div className="absolute top-3 right-3">
+                      <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/90 backdrop-blur-sm text-burgundy-900 shadow-sm border border-champagne-200">
+                        ₹{Number(gift.estimatedPrice).toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="p-5">
@@ -346,7 +367,9 @@ export const GiftManagerPage = () => {
       >
         <form onSubmit={handleSaveGift} className="space-y-4">
           <div>
-            <label className="block text-sm font-semibold text-neutral-700 mb-1">Gift Title</label>
+            <label className="block text-sm font-semibold text-neutral-700 mb-1">
+              Gift Title <span className="text-burgundy-700">*</span>
+            </label>
             <input
               type="text"
               required
@@ -359,8 +382,11 @@ export const GiftManagerPage = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-neutral-700 mb-1">Category</label>
+              <label className="block text-sm font-semibold text-neutral-700 mb-1">
+                Category <span className="text-burgundy-700">*</span>
+              </label>
               <select
+                required
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                 className="w-full px-4 py-2.5 bg-champagne-50/40 border border-champagne-300 rounded-xl text-sm focus:ring-2 focus:ring-burgundy-700"
@@ -374,7 +400,9 @@ export const GiftManagerPage = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-neutral-700 mb-1">Estimated Price (INR)</label>
+              <label className="block text-sm font-semibold text-neutral-700 mb-1">
+                Estimated Price (INR) <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
+              </label>
               <input
                 type="number"
                 min="0"
@@ -387,7 +415,9 @@ export const GiftManagerPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-neutral-700 mb-1">Product Link (Store / Reference)</label>
+            <label className="block text-sm font-semibold text-neutral-700 mb-1">
+              Product Link (Store / Reference) <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
+            </label>
             <input
               type="url"
               value={formData.productLink}
@@ -398,7 +428,9 @@ export const GiftManagerPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-neutral-700 mb-1">Image URL</label>
+            <label className="block text-sm font-semibold text-neutral-700 mb-1">
+              Image URL <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
+            </label>
             <input
               type="url"
               value={formData.imageUrl}
@@ -409,7 +441,9 @@ export const GiftManagerPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-neutral-700 mb-1">Description</label>
+            <label className="block text-sm font-semibold text-neutral-700 mb-1">
+              Description <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
+            </label>
             <textarea
               rows={2}
               value={formData.description}
@@ -420,7 +454,9 @@ export const GiftManagerPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-neutral-700 mb-1">Notes for Guests</label>
+            <label className="block text-sm font-semibold text-neutral-700 mb-1">
+              Notes for Guests <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
+            </label>
             <input
               type="text"
               value={formData.notes}

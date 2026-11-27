@@ -39,11 +39,11 @@ export const WeddingOnboardingPage = () => {
     theme: 'royal-burgundy',
     // Step 4
     firstGift: {
-      title: 'Espresso Coffee Machine & Grinder',
+      title: '',
       category: 'Home Appliances',
-      estimatedPrice: '14999',
-      productLink: 'https://amazon.in/dp/example',
-      notes: 'For our morning coffee rituals together!',
+      estimatedPrice: '',
+      productLink: '',
+      notes: '',
     },
     // Step 5
     customSlug: '',
@@ -64,6 +64,16 @@ export const WeddingOnboardingPage = () => {
     if (currentStep === 1 && (!formData.brideName || !formData.groomName || !formData.weddingDate)) {
       toast.error('Please enter both bride and groom names, and the wedding date.');
       return;
+    }
+    if (currentStep === 4) {
+      if (!formData.firstGift.title?.trim()) {
+        toast.error('Gift item title is required.');
+        return;
+      }
+      if (!formData.firstGift.category?.trim()) {
+        toast.error('Gift category is required.');
+        return;
+      }
     }
     if (currentStep < 5) {
       setCurrentStep(currentStep + 1);
@@ -320,9 +330,12 @@ export const WeddingOnboardingPage = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-neutral-700 mb-1">Gift Item Title</label>
+                <label className="block text-sm font-semibold text-neutral-700 mb-1">
+                  Gift Item Title <span className="text-burgundy-700">*</span>
+                </label>
                 <input
                   type="text"
+                  required
                   value={formData.firstGift.title}
                   onChange={(e) =>
                     setFormData({
@@ -330,15 +343,18 @@ export const WeddingOnboardingPage = () => {
                       firstGift: { ...formData.firstGift, title: e.target.value },
                     })
                   }
-                  placeholder="e.g. Dyson Cordless Vacuum Cleaner"
+                  placeholder="e.g. Espresso Coffee Machine & Grinder"
                   className="w-full px-4 py-3 bg-champagne-50/40 border border-champagne-300 rounded-xl focus:ring-2 focus:ring-burgundy-700 text-sm font-medium"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-neutral-700 mb-1">Category</label>
+                  <label className="block text-sm font-semibold text-neutral-700 mb-1">
+                    Category <span className="text-burgundy-700">*</span>
+                  </label>
                   <select
+                    required
                     value={formData.firstGift.category}
                     onChange={(e) =>
                       setFormData({
@@ -364,9 +380,12 @@ export const WeddingOnboardingPage = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-neutral-700 mb-1">Estimated Price (INR)</label>
+                  <label className="block text-sm font-semibold text-neutral-700 mb-1">
+                    Estimated Price (INR) <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
+                  </label>
                   <input
                     type="number"
+                    min="0"
                     value={formData.firstGift.estimatedPrice}
                     onChange={(e) =>
                       setFormData({
@@ -374,14 +393,16 @@ export const WeddingOnboardingPage = () => {
                         firstGift: { ...formData.firstGift, estimatedPrice: e.target.value },
                       })
                     }
-                    placeholder="12000"
+                    placeholder="e.g. 14999 (optional)"
                     className="w-full px-4 py-3 bg-champagne-50/40 border border-champagne-300 rounded-xl focus:ring-2 focus:ring-burgundy-700 text-sm font-medium"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-neutral-700 mb-1">Product Reference Link</label>
+                <label className="block text-sm font-semibold text-neutral-700 mb-1">
+                  Product Reference Link <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
+                </label>
                 <input
                   type="url"
                   value={formData.firstGift.productLink}
@@ -391,13 +412,15 @@ export const WeddingOnboardingPage = () => {
                       firstGift: { ...formData.firstGift, productLink: e.target.value },
                     })
                   }
-                  placeholder="https://amazon.in/..."
+                  placeholder="https://amazon.in/dp/example (optional)"
                   className="w-full px-4 py-3 bg-champagne-50/40 border border-champagne-300 rounded-xl focus:ring-2 focus:ring-burgundy-700 text-sm font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-neutral-700 mb-1">Personal Note</label>
+                <label className="block text-sm font-semibold text-neutral-700 mb-1">
+                  Personal Note <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
+                </label>
                 <input
                   type="text"
                   value={formData.firstGift.notes}
@@ -407,7 +430,7 @@ export const WeddingOnboardingPage = () => {
                       firstGift: { ...formData.firstGift, notes: e.target.value },
                     })
                   }
-                  placeholder="e.g. Any color works, stainless steel preferred!"
+                  placeholder="e.g. For our morning coffee rituals together! (optional)"
                   className="w-full px-4 py-3 bg-champagne-50/40 border border-champagne-300 rounded-xl focus:ring-2 focus:ring-burgundy-700 text-sm font-medium"
                 />
               </div>

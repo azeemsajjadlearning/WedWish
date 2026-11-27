@@ -195,9 +195,15 @@ export const DashboardPage = () => {
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                      ₹{claim.estimatedPrice.toLocaleString('en-IN')}
-                    </span>
+                    {Number(claim.estimatedPrice) > 0 ? (
+                      <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                        ₹{Number(claim.estimatedPrice).toLocaleString('en-IN')}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-neutral-400 bg-neutral-50 px-2 py-0.5 rounded border border-neutral-200">
+                        Gift
+                      </span>
+                    )}
                     <p className="text-[11px] text-neutral-400 mt-1">
                       {new Date(claim.claimedAt).toLocaleDateString('en-IN', {
                         month: 'short',

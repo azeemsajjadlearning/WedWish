@@ -148,9 +148,13 @@ export const GuestClaimsPage = () => {
                       <span className="text-[11px] text-neutral-500">{claim.category}</span>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 text-xs">
-                        ₹{claim.estimatedPrice.toLocaleString('en-IN')}
-                      </span>
+                      {Number(claim.estimatedPrice) > 0 ? (
+                        <span className="font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200 text-xs">
+                          ₹{Number(claim.estimatedPrice).toLocaleString('en-IN')}
+                        </span>
+                      ) : (
+                        <span className="text-xs text-neutral-400">—</span>
+                      )}
                     </td>
                     <td className="px-6 py-4 max-w-xs">
                       {claim.blessingMessage ? (

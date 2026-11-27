@@ -15,6 +15,7 @@ const giftItemSchema = new mongoose.Schema(
     },
     category: {
       type: String,
+      required: [true, 'Category is required'],
       enum: [
         'Kitchen & Dining',
         'Home Appliances',

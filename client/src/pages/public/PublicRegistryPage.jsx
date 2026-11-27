@@ -403,11 +403,13 @@ export const PublicRegistryPage = () => {
                         {gift.isClaimed ? 'Claimed' : 'Available'}
                       </Badge>
                     </div>
-                    <div className="absolute top-3 right-3">
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-sm text-burgundy-900 shadow-sm border border-champagne-200">
-                        ₹{gift.estimatedPrice.toLocaleString('en-IN')}
-                      </span>
-                    </div>
+                    {Number(gift.estimatedPrice) > 0 && (
+                      <div className="absolute top-3 right-3">
+                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-sm text-burgundy-900 shadow-sm border border-champagne-200">
+                          ₹{Number(gift.estimatedPrice).toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Gift Content */}
@@ -500,9 +502,11 @@ export const PublicRegistryPage = () => {
               <h4 className="font-serif font-bold text-lg text-burgundy-900 mt-0.5">
                 {selectedGift.title}
               </h4>
-              <p className="text-xs text-neutral-600">
-                Estimated price: ₹{selectedGift.estimatedPrice.toLocaleString('en-IN')}
-              </p>
+              {Number(selectedGift.estimatedPrice) > 0 && (
+                <p className="text-xs text-neutral-600">
+                  Estimated price: ₹{Number(selectedGift.estimatedPrice).toLocaleString('en-IN')}
+                </p>
+              )}
             </div>
 
             <div>
