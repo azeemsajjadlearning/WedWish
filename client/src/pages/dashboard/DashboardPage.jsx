@@ -3,29 +3,14 @@ import { Link } from 'react-router-dom';
 import {
   Gift,
   CheckCircle,
-  Clock,
   IndianRupee,
   Eye,
   Heart,
-  Sparkles,
-  ArrowRight,
-  TrendingUp,
   Share2,
+  ArrowRight,
 } from 'lucide-react';
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  PieChart,
-  Pie,
-  Cell,
-} from 'recharts';
 import apiClient from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
-import { Badge } from '../../components/common/Badge';
 
 export const DashboardPage = () => {
   const { tenant } = useAuth();
@@ -57,16 +42,8 @@ export const DashboardPage = () => {
   }
 
   const metrics = data?.metrics || {};
-  const subscription = data?.subscription || {};
   const recentClaims = data?.recentClaims || [];
   const blessings = data?.blessings || [];
-
-  const pieData = [
-    { name: 'Claimed', value: metrics.claimedGifts || 0, color: '#6E1B2E' },
-    { name: 'Available', value: metrics.availableGifts || 0, color: '#D4AF37' },
-  ];
-
-  const publicRegistryUrl = `${window.location.origin}/w/${tenant?.slug}`;
 
   return (
     <div className="space-y-8">
@@ -76,9 +53,11 @@ export const DashboardPage = () => {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="text-xs uppercase tracking-widest text-champagne-300 font-semibold bg-white/10 px-3 py-1 rounded-full border border-champagne-400/30">
-                Wedding Workspace
+                Couple Workspace
               </span>
-              <Badge variant={subscription.planSlug}>{subscription.planName} Tier</Badge>
+              <span className="text-xs font-bold text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-0.5 rounded-full">
+                100% Free
+              </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-serif font-bold text-champagne-100">
               {tenant?.brideName} & {tenant?.groomName}'s Celebration
@@ -91,7 +70,7 @@ export const DashboardPage = () => {
                     month: 'long',
                     day: 'numeric',
                   })}`
-                : 'Wedding date not set'}
+                : 'Wedding celebration'}
             </p>
           </div>
 
@@ -110,7 +89,7 @@ export const DashboardPage = () => {
               className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-medium border border-champagne-400/50 transition-colors text-sm flex items-center gap-2"
             >
               <Share2 className="w-4 h-4" />
-              View Public Page
+              View Public Registry
             </Link>
           </div>
         </div>
@@ -129,9 +108,7 @@ export const DashboardPage = () => {
           <p className="text-2xl sm:text-3xl font-serif font-bold text-burgundy-900">
             {metrics.totalGifts || 0}
           </p>
-          <p className="text-xs text-neutral-500 mt-1">
-            Limit: {subscription.maxGifts || 10} gifts
-          </p>
+          <p className="text-xs text-neutral-500 mt-1">Wishlist items</p>
         </div>
 
         {/* Claimed Gifts */}
@@ -177,9 +154,7 @@ export const DashboardPage = () => {
           <p className="text-2xl sm:text-3xl font-serif font-bold text-burgundy-900">
             {metrics.viewsCount || 0}
           </p>
-          <p className="text-xs text-neutral-500 mt-1">
-            Unique guest visits
-          </p>
+          <p className="text-xs text-neutral-500 mt-1">Unique guest visits</p>
         </div>
       </div>
 
@@ -246,7 +221,7 @@ export const DashboardPage = () => {
 
             {blessings.length === 0 ? (
               <div className="text-center py-10 text-neutral-500">
-                <Sparkles className="w-8 h-8 text-champagne-400 mx-auto mb-2" />
+                <Heart className="w-8 h-8 text-champagne-400 mx-auto mb-2 opacity-60" />
                 <p className="text-sm">No blessings received yet.</p>
                 <p className="text-xs text-neutral-400 mt-1">
                   When guests claim gifts, their warm wishes appear here.

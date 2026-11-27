@@ -45,18 +45,6 @@ const getOverview = async (req, res, next) => {
           viewsCount: tenant.viewsCount || 0,
           claimRate: totalGifts > 0 ? Math.round((claimedGifts / totalGifts) * 100) : 0,
         },
-        subscription: {
-          planName: tenant.subscription?.plan?.name || 'Free',
-          planSlug: tenant.subscription?.plan?.slug || 'free',
-          status: tenant.subscription?.status || 'active',
-          maxGifts: tenant.subscription?.plan?.maxGifts || 10,
-          features: {
-            customSlug: Boolean(tenant.subscription?.plan?.customSlug),
-            analyticsEnabled: Boolean(tenant.subscription?.plan?.analyticsEnabled),
-            customBranding: Boolean(tenant.subscription?.plan?.customBranding),
-            csvExport: Boolean(tenant.subscription?.plan?.csvExport),
-          },
-        },
         recentClaims: recentClaims.map((item) => ({
           giftId: item._id,
           title: item.title,
@@ -83,8 +71,6 @@ const getOverview = async (req, res, next) => {
 const getAnalytics = async (req, res, next) => {
   try {
     const tenant = req.tenant;
-    const plan = tenant.subscription?.plan;
-    const isAnalyticsUnlocked = Boolean(plan?.analyticsEnabled);
 
     const allGifts = await GiftItem.find({ tenant: tenant._id });
 
@@ -122,7 +108,7 @@ const getAnalytics = async (req, res, next) => {
       value: categoryCounts[cat].value,
     }));
 
-    // Daily claim timeline (last 7-14 days)
+    // Daily claim timeline (last 7 days)
     const timelineMap = {};
     for (let i = 6; i >= 0; i--) {
       const d = new Date();
@@ -148,7 +134,7 @@ const getAnalytics = async (req, res, next) => {
     return res.status(200).json({
       success: true,
       data: {
-        isUnlocked: isAnalyticsUnlocked,
+        isUnlocked: true, // Always unlocked for all couples
         categoryBreakdown,
         claimTimeline,
         viewsCount: tenant.viewsCount || 0,

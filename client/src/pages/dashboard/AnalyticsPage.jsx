@@ -1,14 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import {
-  BarChart3,
   TrendingUp,
   Eye,
   Gift,
-  CheckCircle,
-  Lock,
-  Sparkles,
-  PieChart as PieIcon,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -18,21 +12,13 @@ import {
   YAxis,
   Tooltip,
   CartesianGrid,
-  PieChart,
-  Pie,
-  Cell,
-  Legend,
 } from 'recharts';
 import apiClient from '../../api/client';
-import { useAuth } from '../../context/AuthContext';
 import { toast } from 'sonner';
 
 export const AnalyticsPage = () => {
-  const { tenant } = useAuth();
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
-
-  const isAnalyticsUnlocked = Boolean(tenant?.subscription?.plan?.analyticsEnabled);
 
   useEffect(() => {
     const fetchAnalytics = async () => {
@@ -64,8 +50,6 @@ export const AnalyticsPage = () => {
   const totalGifts = analytics?.totalGifts || 0;
   const claimedGifts = analytics?.claimedGifts || 0;
 
-  const COLORS = ['#6E1B2E', '#D4AF37', '#064420', '#B76E79', '#46330E', '#85243B'];
-
   return (
     <div className="space-y-8">
       {/* Header */}
@@ -74,35 +58,9 @@ export const AnalyticsPage = () => {
           Registry Analytics & Insights
         </h1>
         <p className="text-sm text-neutral-600 mt-1">
-          Track guest engagement, popular categories, and real-time claim conversion rates.
+          Track guest engagement, popular categories, and real-time claim conversion rates (100% Free).
         </p>
       </div>
-
-      {/* Lock banner if on Free plan */}
-      {!isAnalyticsUnlocked && (
-        <div className="bg-gradient-to-r from-burgundy-900 via-burgundy-850 to-burgundy-950 text-champagne-100 p-6 sm:p-8 rounded-3xl border border-champagne-400/50 shadow-luxury flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-champagne-400 text-burgundy-950 flex items-center justify-center shrink-0">
-              <Lock className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="text-xl font-serif font-bold text-white">
-                Detailed Analytics are Locked
-              </h3>
-              <p className="text-xs sm:text-sm text-champagne-200 mt-1 max-w-lg">
-                Upgrade to a <strong>Premium</strong> or <strong>Pro</strong> wedding plan to unlock guest viewing trends, category popularity charts, and conversion timelines.
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/dashboard/billing"
-            className="px-6 py-2.5 rounded-xl bg-champagne-400 text-burgundy-950 font-bold hover:bg-champagne-300 transition-colors text-sm shadow-md flex items-center gap-2 shrink-0"
-          >
-            <Sparkles className="w-4 h-4" />
-            Upgrade Plan (₹499)
-          </Link>
-        </div>
-      )}
 
       {/* Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">

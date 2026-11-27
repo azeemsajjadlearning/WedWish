@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Gift, Menu, X, Heart, Shield, Sparkles } from 'lucide-react';
+import { Gift, Menu, X, Shield, Sparkles } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 export const Navbar = () => {
@@ -21,7 +21,7 @@ export const Navbar = () => {
               Wed<span className="text-champagne-600">Wish</span>
             </span>
             <span className="block text-[10px] tracking-widest text-neutral-500 uppercase font-sans -mt-1 font-semibold">
-              Wedding Gift Registry
+              Free Wedding Registry
             </span>
           </div>
         </Link>
@@ -31,12 +31,16 @@ export const Navbar = () => {
           <Link to="/" className="hover:text-burgundy-800 transition-colors">Home</Link>
           <a href="#how-it-works" className="hover:text-burgundy-800 transition-colors">How It Works</a>
           <a href="#examples" className="hover:text-burgundy-800 transition-colors">Registry Examples</a>
-          <Link to="/pricing" className="hover:text-burgundy-800 transition-colors">Pricing</Link>
+          <a href="#features" className="hover:text-burgundy-800 transition-colors">Features</a>
           <a href="#faq" className="hover:text-burgundy-800 transition-colors">FAQ</a>
         </nav>
 
         {/* Action Buttons */}
         <div className="hidden md:flex items-center gap-4">
+          <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+            100% Free Forever
+          </span>
+
           {user ? (
             <div className="flex items-center gap-3">
               {user.role === 'platform_admin' && (
@@ -45,14 +49,14 @@ export const Navbar = () => {
                   className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-burgundy-950 text-champagne-300 border border-champagne-500 hover:bg-black transition-colors"
                 >
                   <Shield className="w-3.5 h-3.5 text-champagne-400" />
-                  Platform Admin
+                  Admin
                 </Link>
               )}
               <Link
                 to={tenant ? "/dashboard" : "/onboarding"}
                 className="px-4 py-2 text-sm font-medium rounded-xl bg-burgundy-900 text-white hover:bg-burgundy-950 transition-colors shadow-sm"
               >
-                {tenant ? "Couple Dashboard" : "Complete Registry Setup"}
+                {tenant ? "Couple Dashboard" : "Setup Registry"}
               </Link>
               <button
                 onClick={async () => {
@@ -77,7 +81,7 @@ export const Navbar = () => {
                 className="px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-burgundy-800 via-burgundy-900 to-burgundy-950 text-champagne-200 border border-champagne-400 hover:shadow-luxury hover:scale-[1.02] transition-all flex items-center gap-2"
               >
                 <Sparkles className="w-4 h-4 text-champagne-400" />
-                Create Your Registry
+                Create Free Registry
               </Link>
             </>
           )}
@@ -116,13 +120,13 @@ export const Navbar = () => {
           >
             Examples
           </a>
-          <Link
-            to="/pricing"
+          <a
+            href="#features"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-neutral-700 hover:text-burgundy-800 font-medium"
           >
-            Pricing
-          </Link>
+            Features
+          </a>
           <div className="pt-3 border-t border-champagne-200 flex flex-col gap-2">
             {user ? (
               <>
@@ -157,7 +161,7 @@ export const Navbar = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full text-center py-2.5 rounded-xl bg-burgundy-900 text-champagne-200 font-medium"
                 >
-                  Create Your Registry
+                  Create Free Registry
                 </Link>
               </>
             )}

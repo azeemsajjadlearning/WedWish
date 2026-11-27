@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Gift, Heart, ShieldCheck, Mail, MapPin, Sparkles } from 'lucide-react';
+import { Gift, Heart, ShieldCheck, Sparkles } from 'lucide-react';
 
 export const Footer = () => {
   return (
@@ -18,11 +18,11 @@ export const Footer = () => {
               </span>
             </div>
             <p className="text-sm text-neutral-400 leading-relaxed">
-              India's premier multi-tenant wedding gift registry platform. Thoughtful wishlists, zero duplicate gifts, and heartfelt blessings.
+              India's 100% free multi-tenant wedding gift registry platform. Thoughtful wishlists, zero duplicate gifts, and heartfelt blessings.
             </p>
             <div className="flex items-center gap-2 text-xs text-champagne-400 font-medium">
               <Sparkles className="w-4 h-4" />
-              <span>Crafted for Royal Celebrations</span>
+              <span>100% Free Forever • No Hidden Fees</span>
             </div>
           </div>
 
@@ -34,23 +34,22 @@ export const Footer = () => {
             <ul className="space-y-2.5 text-sm">
               <li><Link to="/" className="hover:text-white transition-colors">Home</Link></li>
               <li><a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a></li>
-              <li><Link to="/pricing" className="hover:text-white transition-colors">Pricing Plans</Link></li>
               <li><a href="#examples" className="hover:text-white transition-colors">Registry Examples</a></li>
-              <li><Link to="/register" className="hover:text-white transition-colors">Create Registry</Link></li>
+              <li><Link to="/register" className="hover:text-white transition-colors">Create Free Registry</Link></li>
             </ul>
           </div>
 
           {/* Registry Features */}
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-champagne-400 mb-4 font-sans">
-              Features
+              All Features Free
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li><span className="text-neutral-400">Atomic Gift Claims</span></li>
               <li><span className="text-neutral-400">Printable QR Invitations</span></li>
               <li><span className="text-neutral-400">Private Guest Contacts</span></li>
               <li><span className="text-neutral-400">Real-time Blessings Feed</span></li>
-              <li><span className="text-neutral-400">CSV Claim Export</span></li>
+              <li><span className="text-neutral-400">Free CSV Claim Export</span></li>
             </ul>
           </div>
 
@@ -62,7 +61,7 @@ export const Footer = () => {
             <ul className="space-y-2.5 text-sm">
               <li><Link to="/terms" className="hover:text-white transition-colors">Terms & Conditions</Link></li>
               <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/contact" className="hover:text-white transition-colors">Contact Support</Link></li>
+              <li><Link to="/contact" className="hover:text-white transition-colors">Contact Concierge</Link></li>
               <li className="flex items-center gap-2 text-neutral-400 pt-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>Strict Tenant Data Isolation</span>
@@ -73,11 +72,11 @@ export const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
-          <p>© {new Date().getFullYear()} WedWish Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} WedWish Inc. Free for couples worldwide.</p>
           <div className="flex items-center gap-1">
             <span>Made with</span>
             <Heart className="w-3.5 h-3.5 text-burgundy-500 fill-burgundy-500" />
-            <span>for beautiful couples worldwide</span>
+            <span>for beautiful couples</span>
           </div>
         </div>
       </div>

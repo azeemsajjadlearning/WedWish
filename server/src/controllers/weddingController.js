@@ -1,4 +1,4 @@
-const { WeddingTenant, Subscription, Plan, GiftItem } = require('../models');
+const { WeddingTenant, Plan, GiftItem } = require('../models');
 const { logActivity } = require('../services/auditService');
 
 // Helper to sanitize slug
@@ -12,7 +12,7 @@ const generateSlug = (bride, groom) => {
 
 /**
  * Wedding Onboarding Controller
- * Creates a new WeddingTenant workspace for the authenticated user and assigns the initial Free subscription plan.
+ * Creates a new WeddingTenant workspace for the authenticated user (100% Free).
  */
 const completeOnboarding = async (req, res, next) => {
   try {
@@ -55,27 +55,6 @@ const completeOnboarding = async (req, res, next) => {
       chosenSlug = `${chosenSlug}-${Math.random().toString(36).substring(2, 6)}`;
     }
 
-    // Ensure default Free plan exists
-    let freePlan = await Plan.findOne({ slug: 'free' });
-    if (!freePlan) {
-      freePlan = await Plan.create({
-        name: 'Free',
-        slug: 'free',
-        description: 'Perfect for intimate weddings and starters',
-        priceMonthly: 0,
-        priceYearly: 0,
-        maxGifts: 10,
-        maxImages: 10,
-        customSlug: false,
-        analyticsEnabled: false,
-        qrDownloadEnabled: true,
-        customBranding: false,
-        csvExport: false,
-        isActive: true,
-        sortOrder: 1,
-      });
-    }
-
     // Create the tenant
     const newTenant = await WeddingTenant.create({
       owner: req.user._id,
@@ -92,20 +71,6 @@ const completeOnboarding = async (req, res, next) => {
       isPublished: Boolean(isPublished),
       status: 'active',
     });
-
-    // Create subscription record
-    const subscription = await Subscription.create({
-      tenant: newTenant._id,
-      plan: freePlan._id,
-      billingCycle: 'lifetime',
-      amount: 0,
-      currency: 'INR',
-      status: 'active',
-      paymentProvider: 'free',
-    });
-
-    newTenant.subscription = subscription._id;
-    await newTenant.save();
 
     // If a first gift was provided during onboarding, create it
     if (firstGift && firstGift.title) {
@@ -129,16 +94,11 @@ const completeOnboarding = async (req, res, next) => {
       req,
     });
 
-    const populatedTenant = await WeddingTenant.findById(newTenant._id).populate({
-      path: 'subscription',
-      populate: { path: 'plan' },
-    });
-
     return res.status(201).json({
       success: true,
       message: 'Wedding website created successfully!',
       data: {
-        tenant: populatedTenant,
+        tenant: newTenant,
       },
     });
   } catch (error) {
@@ -191,16 +151,8 @@ const updateMyWedding = async (req, res, next) => {
     if (secondaryColor !== undefined) tenant.secondaryColor = secondaryColor;
     if (isPublished !== undefined) tenant.isPublished = Boolean(isPublished);
 
-    // Slug update with plan entitlement check
+    // Free custom slug update
     if (slug && slug.toLowerCase().trim() !== tenant.slug) {
-      const plan = tenant.subscription?.plan;
-      if (!plan || !plan.customSlug) {
-        return res.status(403).json({
-          success: false,
-          error: 'Custom wedding URLs are a Premium/Pro feature. Please upgrade your plan to customize your slug.',
-        });
-      }
-
       const formattedSlug = slug.toLowerCase().trim().replace(/[^a-z0-9-]/g, '-').replace(/(^-|-$)/g, '');
       const slugExists = await WeddingTenant.findOne({ slug: formattedSlug, _id: { $ne: tenant._id } });
       if (slugExists) {
@@ -223,16 +175,11 @@ const updateMyWedding = async (req, res, next) => {
       req,
     });
 
-    const updated = await WeddingTenant.findById(tenant._id).populate({
-      path: 'subscription',
-      populate: { path: 'plan' },
-    });
-
     return res.status(200).json({
       success: true,
       message: 'Wedding settings updated successfully.',
       data: {
-        tenant: updated,
+        tenant,
       },
     });
   } catch (error) {
@@ -287,7 +234,6 @@ const uploadCover = async (req, res, next) => {
       });
       imageUrl = result.secure_url;
     } else {
-      // Local URL fallback
       imageUrl = `/uploads/${req.file.filename}`;
     }
 
@@ -330,7 +276,7 @@ const getPublicWedding = async (req, res, next) => {
       primaryColor: tenant.primaryColor,
       secondaryColor: tenant.secondaryColor,
       isPublished: tenant.isPublished,
-      brandingRemoved: Boolean(tenant.subscription?.plan?.customBranding),
+      brandingRemoved: true,
     };
 
     return res.status(200).json({

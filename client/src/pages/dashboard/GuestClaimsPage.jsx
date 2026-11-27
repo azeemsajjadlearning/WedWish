@@ -1,19 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import {
-  Users,
   Download,
   Search,
   Phone,
-  MessageSquare,
   Gift,
-  Lock,
-  Sparkles,
   Calendar,
 } from 'lucide-react';
 import apiClient from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
-import { Badge } from '../../components/common/Badge';
 import { toast } from 'sonner';
 
 export const GuestClaimsPage = () => {
@@ -23,8 +17,6 @@ export const GuestClaimsPage = () => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [exportLoading, setExportLoading] = useState(false);
-
-  const canExportCsv = Boolean(tenant?.subscription?.plan?.csvExport);
 
   const fetchClaims = async (page = 1) => {
     try {
@@ -53,11 +45,6 @@ export const GuestClaimsPage = () => {
   };
 
   const handleExportCsv = async () => {
-    if (!canExportCsv) {
-      toast.error('CSV Export is available on Premium and Pro plans. Please upgrade to unlock.');
-      return;
-    }
-
     setExportLoading(true);
     try {
       const response = await apiClient.get('/claims/export', {
@@ -94,44 +81,12 @@ export const GuestClaimsPage = () => {
         <button
           onClick={handleExportCsv}
           disabled={exportLoading}
-          className={`px-4 py-2.5 rounded-xl border text-sm font-semibold transition-all flex items-center gap-2 shadow-sm ${
-            canExportCsv
-              ? 'bg-white border-champagne-400 text-burgundy-900 hover:bg-champagne-50'
-              : 'bg-neutral-100 border-neutral-300 text-neutral-500 cursor-pointer'
-          }`}
+          className="px-4 py-2.5 rounded-xl border border-champagne-400 text-sm font-semibold bg-white text-burgundy-900 hover:bg-champagne-50 transition-all flex items-center gap-2 shadow-sm"
         >
-          {canExportCsv ? (
-            <>
-              <Download className="w-4 h-4 text-burgundy-800" />
-              <span>{exportLoading ? 'Exporting...' : 'Export CSV'}</span>
-            </>
-          ) : (
-            <>
-              <Lock className="w-4 h-4 text-neutral-400" />
-              <span>Export CSV (Premium)</span>
-            </>
-          )}
+          <Download className="w-4 h-4 text-burgundy-800" />
+          <span>{exportLoading ? 'Exporting...' : 'Export Free CSV'}</span>
         </button>
       </div>
-
-      {/* Upgrade Banner for CSV if on Free tier */}
-      {!canExportCsv && (
-        <div className="bg-gradient-to-r from-champagne-100 to-warmBeige p-4 rounded-2xl border border-champagne-300 flex items-center justify-between text-xs sm:text-sm">
-          <div className="flex items-center gap-3">
-            <Sparkles className="w-5 h-5 text-burgundy-800 shrink-0" />
-            <p className="text-neutral-700">
-              Need a spreadsheet to write thank-you notes after your wedding? Upgrade to{' '}
-              <strong className="text-burgundy-900">Premium</strong> to export all guest claims & contacts.
-            </p>
-          </div>
-          <Link
-            to="/dashboard/billing"
-            className="px-3 py-1.5 rounded-lg bg-burgundy-900 text-champagne-200 font-semibold hover:bg-burgundy-950 transition-colors shrink-0 ml-3"
-          >
-            Upgrade Plan
-          </Link>
-        </div>
-      )}
 
       {/* Search Bar */}
       <div className="bg-white p-4 rounded-2xl border border-champagne-200 shadow-sm flex items-center justify-between">

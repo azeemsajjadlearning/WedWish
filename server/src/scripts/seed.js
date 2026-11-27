@@ -4,53 +4,15 @@ const { Plan, User, PlatformSettings } = require('../models');
 const env = require('../config/env');
 
 const seedPlans = async () => {
-  const existingPlans = await Plan.find();
-  if (existingPlans.length > 0) {
-    console.log(`ℹ️  Plans already seeded (${existingPlans.length} plans present).`);
-    return;
-  }
-
-  const plans = [
-    {
-      name: 'Free',
+  // Ensure default Forever Free plan with all features unlocked exists
+  let freePlan = await Plan.findOne({ slug: 'free' });
+  if (!freePlan) {
+    await Plan.create({
+      name: 'Forever Free',
       slug: 'free',
-      description: 'Ideal for intimate ceremonies and simple wishlists.',
+      description: 'Complete wedding gift registry with all features unlocked.',
       priceMonthly: 0,
       priceYearly: 0,
-      currency: 'INR',
-      maxGifts: 10,
-      maxImages: 10,
-      customSlug: false,
-      analyticsEnabled: false,
-      qrDownloadEnabled: true,
-      customBranding: false,
-      csvExport: false,
-      isActive: true,
-      sortOrder: 1,
-    },
-    {
-      name: 'Premium',
-      slug: 'premium',
-      description: 'Our most cherished package for joyful wedding celebrations.',
-      priceMonthly: 499,
-      priceYearly: 499,
-      currency: 'INR',
-      maxGifts: 50,
-      maxImages: 50,
-      customSlug: true,
-      analyticsEnabled: true,
-      qrDownloadEnabled: true,
-      customBranding: false,
-      csvExport: true,
-      isActive: true,
-      sortOrder: 2,
-    },
-    {
-      name: 'Pro',
-      slug: 'pro',
-      description: 'Grand royal celebrations with limitless gifts, white-labeling, and priority support.',
-      priceMonthly: 999,
-      priceYearly: 999,
       currency: 'INR',
       maxGifts: 10000,
       maxImages: 10000,
@@ -60,12 +22,20 @@ const seedPlans = async () => {
       customBranding: true,
       csvExport: true,
       isActive: true,
-      sortOrder: 3,
-    },
-  ];
-
-  await Plan.insertMany(plans);
-  console.log('✅ Default subscription plans (Free, Premium, Pro) seeded successfully.');
+      sortOrder: 1,
+    });
+    console.log('✅ Default Forever Free plan seeded successfully.');
+  } else {
+    // Ensure all features are unlocked on existing plan
+    freePlan.maxGifts = 10000;
+    freePlan.maxImages = 10000;
+    freePlan.customSlug = true;
+    freePlan.analyticsEnabled = true;
+    freePlan.qrDownloadEnabled = true;
+    freePlan.customBranding = true;
+    freePlan.csvExport = true;
+    await freePlan.save();
+  }
 };
 
 const seedAdmin = async () => {
@@ -103,7 +73,7 @@ const seedSettings = async () => {
       platformName: 'WedWish',
       supportEmail: 'support@wedwish.com',
       defaultCurrency: 'INR',
-      defaultTrialDuration: 14,
+      defaultTrialDuration: 0,
       maintenanceMode: false,
     });
     console.log('✅ Default platform settings initialized.');
@@ -112,7 +82,7 @@ const seedSettings = async () => {
 
 const runSeed = async () => {
   try {
-    console.log('🌱 Starting WedWish safe database seeding...');
+    console.log('🌱 Starting WedWish database seeding...');
     await connectDB();
     await seedPlans();
     await seedAdmin();

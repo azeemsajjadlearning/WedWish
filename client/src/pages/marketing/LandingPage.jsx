@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   Users,
   Lock,
-  ChevronDown,
 } from 'lucide-react';
 import { Navbar } from '../../components/layout/Navbar';
 import { Footer } from '../../components/layout/Footer';
@@ -25,7 +24,7 @@ export const LandingPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-champagne-200 border border-champagne-300 text-burgundy-900 text-xs uppercase tracking-widest font-semibold mb-6 shadow-sm">
             <Sparkles className="w-4 h-4 text-burgundy-800" />
-            <span>India's Premier Wedding Gift Registry SaaS</span>
+            <span>100% Free Wedding Gift Registry Platform</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif font-bold text-burgundy-900 tracking-tight leading-[1.1] max-w-4xl mx-auto">
@@ -34,7 +33,7 @@ export const LandingPage = () => {
           </h1>
 
           <p className="mt-6 text-lg sm:text-xl text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-            Create a personalized luxury wedding gift registry, share your link or printable QR codes, prevent duplicate gifts, and receive heartfelt blessings from loved ones.
+            Create a personalized luxury wedding gift registry, share your link or printable QR codes, prevent duplicate gifts, and receive heartfelt blessings from loved ones — completely free.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -43,7 +42,7 @@ export const LandingPage = () => {
               className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-burgundy-800 via-burgundy-900 to-burgundy-950 text-champagne-200 font-bold border border-champagne-400 hover:shadow-luxury hover:scale-105 transition-all text-base flex items-center justify-center gap-3 shadow-lg"
             >
               <Gift className="w-5 h-5 text-champagne-400" />
-              <span>Create Your Wedding Website</span>
+              <span>Create Your Free Wedding Registry</span>
               <ArrowRight className="w-5 h-5" />
             </Link>
 
@@ -67,7 +66,7 @@ export const LandingPage = () => {
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              <span>Strict Multi-Tenant Isolation</span>
+              <span>100% Free Forever</span>
             </div>
           </div>
         </div>
@@ -95,7 +94,7 @@ export const LandingPage = () => {
                 Create & Personalize
               </h3>
               <p className="text-sm text-neutral-600 leading-relaxed">
-                Sign up and complete our 5-step onboarding wizard. Pick a royal wedding theme, add your ceremony venue, date, and personal welcome note.
+                Sign up free and complete our 5-step onboarding wizard. Pick a royal wedding theme, add your ceremony venue, date, and personal welcome note.
               </p>
             </div>
 
@@ -108,7 +107,7 @@ export const LandingPage = () => {
                 Curate Your Wishlist
               </h3>
               <p className="text-sm text-neutral-600 leading-relaxed">
-                Add the gifts and experiences you truly want — from espresso makers to honeymoon travel funds. Categorize items and set reference links.
+                Add the gifts and experiences you truly want — from home appliances to honeymoon experiences. Categorize items and set reference links.
               </p>
             </div>
 
@@ -155,7 +154,7 @@ export const LandingPage = () => {
                   Priya & Rahul's Celebration
                 </h3>
                 <p className="text-xs text-neutral-500 mt-1">
-                  The Taj Palace, New Delhi • 18 Gifts Registered
+                  The Taj Palace, New Delhi • Wishlist Active
                 </p>
                 <div className="mt-4 pt-4 border-t border-champagne-100 flex items-center justify-between">
                   <span className="text-xs font-mono text-neutral-600">wedwish.com/w/priya-weds-rahul</span>
@@ -163,7 +162,7 @@ export const LandingPage = () => {
                     to="/register"
                     className="text-xs font-bold text-burgundy-800 hover:text-burgundy-950 underline"
                   >
-                    Create Similar →
+                    Create Free Registry →
                   </Link>
                 </div>
               </div>
@@ -180,7 +179,7 @@ export const LandingPage = () => {
                   Ananya & Kabir's Destination Wedding
                 </h3>
                 <p className="text-xs text-neutral-500 mt-1">
-                  Umaid Bhawan Palace, Jodhpur • 32 Gifts Registered
+                  Umaid Bhawan Palace, Jodhpur • Wishlist Active
                 </p>
                 <div className="mt-4 pt-4 border-t border-champagne-100 flex items-center justify-between">
                   <span className="text-xs font-mono text-neutral-600">wedwish.com/w/ananya-weds-kabir</span>
@@ -188,7 +187,7 @@ export const LandingPage = () => {
                     to="/register"
                     className="text-xs font-bold text-burgundy-800 hover:text-burgundy-950 underline"
                   >
-                    Create Similar →
+                    Create Free Registry →
                   </Link>
                 </div>
               </div>
@@ -197,45 +196,59 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* Pricing Preview Section */}
-      <section className="py-20 sm:py-28 bg-white border-b border-champagne-200">
+      {/* 100% Free - All Features Included Section */}
+      <section id="features" className="py-20 sm:py-28 bg-white border-b border-champagne-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-xs uppercase tracking-widest text-burgundy-800 font-semibold">
-            Simple, Transparent Pricing
+          <span className="text-xs uppercase tracking-widest text-burgundy-800 font-semibold bg-champagne-200 px-3 py-1 rounded-full border border-champagne-300">
+            100% Free Forever
           </span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-burgundy-900 mt-2">
-            Pick the Perfect Package for Your Big Day
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-burgundy-900 mt-3">
+            Every Single Feature Included. No Subscriptions, Ever.
           </h2>
-          <p className="text-sm text-neutral-600 mt-2 max-w-lg mx-auto">
-            Get started for free or upgrade to our popular Premium package for unlimited blessings and exports.
+          <p className="text-sm text-neutral-600 mt-2 max-w-xl mx-auto">
+            WedWish was created to bring pure joy to weddings. We never charge couples or guests — enjoy every capability without restrictions.
           </p>
 
-          <div className="mt-12 max-w-md mx-auto bg-ivory rounded-3xl p-8 border-2 border-champagne-400 shadow-luxury">
-            <span className="bg-champagne-500 text-burgundy-950 text-[10px] uppercase tracking-widest font-bold px-3 py-1 rounded-full">
-              Most Popular
-            </span>
-            <h3 className="font-serif font-bold text-2xl text-burgundy-900 mt-3">Premium Wedding</h3>
-            <p className="text-xs text-neutral-600 mt-1">Everything you need for an unforgettable celebration</p>
-
-            <div className="my-6">
-              <span className="text-4xl font-serif font-bold text-burgundy-900">₹499</span>
-              <span className="text-xs text-neutral-500 ml-1">/ one-time payment</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 max-w-5xl mx-auto text-left">
+            <div className="bg-ivory p-6 rounded-2xl border border-champagne-300 shadow-sm">
+              <Gift className="w-8 h-8 text-burgundy-800 mb-3" />
+              <h4 className="font-serif font-bold text-base text-burgundy-900">Unlimited Registry Gifts</h4>
+              <p className="text-xs text-neutral-600 mt-1">Add as many gifts, appliances, experiences, and wishes as your heart desires.</p>
             </div>
+            <div className="bg-ivory p-6 rounded-2xl border border-champagne-300 shadow-sm">
+              <QrCode className="w-8 h-8 text-burgundy-800 mb-3" />
+              <h4 className="font-serif font-bold text-base text-burgundy-900">Printable QR Invitations</h4>
+              <p className="text-xs text-neutral-600 mt-1">Download high-res PNG QR codes and printable wedding table cards in seconds.</p>
+            </div>
+            <div className="bg-ivory p-6 rounded-2xl border border-champagne-300 shadow-sm">
+              <ShieldCheck className="w-8 h-8 text-emerald-700 mb-3" />
+              <h4 className="font-serif font-bold text-base text-burgundy-900">Private Guest Contacts</h4>
+              <p className="text-xs text-neutral-600 mt-1">Guest phone numbers are strictly private and kept hidden from the public internet.</p>
+            </div>
+            <div className="bg-ivory p-6 rounded-2xl border border-champagne-300 shadow-sm">
+              <Heart className="w-8 h-8 text-burgundy-800 mb-3" />
+              <h4 className="font-serif font-bold text-base text-burgundy-900">Real-time Blessings</h4>
+              <p className="text-xs text-neutral-600 mt-1">Receive heartfelt messages and blessings from your loved ones upon each claim.</p>
+            </div>
+            <div className="bg-ivory p-6 rounded-2xl border border-champagne-300 shadow-sm">
+              <Users className="w-8 h-8 text-burgundy-800 mb-3" />
+              <h4 className="font-serif font-bold text-base text-burgundy-900">Free CSV Claims Export</h4>
+              <p className="text-xs text-neutral-600 mt-1">Export guest contacts and gifts in one click to write personal thank-you letters.</p>
+            </div>
+            <div className="bg-ivory p-6 rounded-2xl border border-champagne-300 shadow-sm">
+              <Sparkles className="w-8 h-8 text-champagne-700 mb-3" />
+              <h4 className="font-serif font-bold text-base text-burgundy-900">Luxury Royal Themes</h4>
+              <p className="text-xs text-neutral-600 mt-1">Access Royal Burgundy, Emerald Palace, Champagne Gold, and Rose Gold aesthetics.</p>
+            </div>
+          </div>
 
-            <ul className="text-left text-xs space-y-2.5 text-neutral-700 py-4 border-y border-champagne-200">
-              <li className="flex items-center gap-2">✓ Up to 50 curated gifts</li>
-              <li className="flex items-center gap-2">✓ Unlimited guest claims & blessings</li>
-              <li className="flex items-center gap-2">✓ Printable high-res QR Invitation Card</li>
-              <li className="flex items-center gap-2">✓ CSV claim export for thank-you notes</li>
-              <li className="flex items-center gap-2">✓ Visitor & claim analytics</li>
-              <li className="flex items-center gap-2">✓ Custom website URL slug</li>
-            </ul>
-
+          <div className="mt-12">
             <Link
               to="/register"
-              className="mt-6 block w-full py-3 rounded-xl bg-burgundy-900 text-champagne-200 font-bold border border-champagne-400 hover:bg-burgundy-950 text-sm shadow-md"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-burgundy-900 text-champagne-200 font-bold border border-champagne-400 hover:bg-burgundy-950 text-base shadow-lg transition-all"
             >
-              Get Started with WedWish
+              <span>Get Started — It's 100% Free</span>
+              <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
         </div>
@@ -256,6 +269,10 @@ export const LandingPage = () => {
           <div className="space-y-4">
             {[
               {
+                q: 'Is WedWish really 100% free?',
+                a: 'Yes! WedWish is completely free for all couples and their guests. There are no subscriptions, no payment processing fees, and no feature paywalls.',
+              },
+              {
                 q: 'How does WedWish prevent duplicate gift purchases?',
                 a: 'When a guest clicks "Claim This Gift" and confirms, MongoDB atomically marks the item as claimed in real time. It is immediately updated so no other guest can claim it.',
               },
@@ -266,10 +283,6 @@ export const LandingPage = () => {
               {
                 q: 'Can I print QR codes on our physical wedding invitation cards?',
                 a: 'Yes! WedWish generates a high-resolution QR code that can be downloaded as a crisp PNG or printed directly as a royal table card.',
-              },
-              {
-                q: 'Do guests need to download an app or create an account to claim gifts?',
-                a: 'No app or account required! Guests simply scan your QR code or open your wedding link in any mobile browser to view the registry and claim a gift in seconds.',
               },
             ].map((faq, idx) => (
               <div key={idx} className="bg-white rounded-2xl p-6 border border-champagne-300 shadow-sm">

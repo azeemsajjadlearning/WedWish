@@ -9,7 +9,6 @@ import { AdminLayout } from './components/layout/AdminLayout';
 
 // Marketing Pages
 import { LandingPage } from './pages/marketing/LandingPage';
-import { PricingPage } from './pages/marketing/PricingPage';
 import { TermsPage } from './pages/legal/TermsPage';
 import { PrivacyPage } from './pages/legal/PrivacyPage';
 import { ContactPage } from './pages/legal/ContactPage';
@@ -30,7 +29,6 @@ import { GuestClaimsPage } from './pages/dashboard/GuestClaimsPage';
 import { WeddingSettingsPage } from './pages/dashboard/WeddingSettingsPage';
 import { QrInvitationPage } from './pages/dashboard/QrInvitationPage';
 import { AnalyticsPage } from './pages/dashboard/AnalyticsPage';
-import { BillingPage } from './pages/dashboard/BillingPage';
 import { AccountPage } from './pages/dashboard/AccountPage';
 
 // Public Wedding Registry Page
@@ -47,7 +45,6 @@ export function App() {
         <Routes>
           {/* Public Marketing Routes */}
           <Route path="/" element={<LandingPage />} />
-          <Route path="/pricing" element={<PricingPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/contact" element={<ContactPage />} />
@@ -75,7 +72,6 @@ export function App() {
               <Route path="settings" element={<WeddingSettingsPage />} />
               <Route path="qr-invitation" element={<QrInvitationPage />} />
               <Route path="analytics" element={<AnalyticsPage />} />
-              <Route path="billing" element={<BillingPage />} />
               <Route path="account" element={<AccountPage />} />
             </Route>
           </Route>

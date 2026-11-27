@@ -1,26 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import {
   Gift,
   Plus,
   Search,
-  Filter,
   Edit2,
   Trash2,
   RotateCcw,
   ExternalLink,
-  Sparkles,
-  AlertCircle,
-  CheckCircle,
 } from 'lucide-react';
 import apiClient from '../../api/client';
-import { useAuth } from '../../context/AuthContext';
 import { Modal } from '../../components/common/Modal';
 import { Badge } from '../../components/common/Badge';
 import { toast } from 'sonner';
 
 export const GiftManagerPage = () => {
-  const { tenant } = useAuth();
   const [gifts, setGifts] = useState([]);
   const [stats, setStats] = useState({ total: 0, claimed: 0, available: 0 });
   const [loading, setLoading] = useState(true);
@@ -52,9 +45,6 @@ export const GiftManagerPage = () => {
     'Electronics',
     'Other',
   ];
-
-  const maxGiftsAllowed = tenant?.subscription?.plan?.maxGifts || 10;
-  const isLimitReached = stats.total >= maxGiftsAllowed;
 
   const fetchGifts = async () => {
     try {
@@ -171,51 +161,17 @@ export const GiftManagerPage = () => {
             Gift Registry Manager
           </h1>
           <p className="text-sm text-neutral-600 mt-1">
-            Curate, edit, and organize the wedding gifts on your registry.
+            Curate and organize unlimited wedding gifts on your registry.
           </p>
         </div>
 
         <button
           onClick={openCreateModal}
-          disabled={isLimitReached}
-          className="px-5 py-2.5 rounded-xl bg-burgundy-900 text-champagne-200 font-semibold border border-champagne-400 hover:bg-burgundy-950 transition-all flex items-center gap-2 text-sm shadow-md disabled:opacity-50"
+          className="px-5 py-2.5 rounded-xl bg-burgundy-900 text-champagne-200 font-semibold border border-champagne-400 hover:bg-burgundy-950 transition-all flex items-center gap-2 text-sm shadow-md"
         >
           <Plus className="w-4 h-4" />
           Add New Gift
         </button>
-      </div>
-
-      {/* Plan Allowance Limit Warning / Progress */}
-      <div className="bg-white p-4 rounded-2xl border border-champagne-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="w-full sm:w-auto flex-1">
-          <div className="flex items-center justify-between mb-1.5 text-xs font-semibold text-neutral-700">
-            <span>Registry Capacity</span>
-            <span>
-              {stats.total} / {maxGiftsAllowed} gifts used
-            </span>
-          </div>
-          <div className="w-full h-2.5 bg-champagne-100 rounded-full overflow-hidden">
-            <div
-              className={`h-full rounded-full transition-all ${
-                isLimitReached ? 'bg-red-500' : 'bg-burgundy-800'
-              }`}
-              style={{ width: `${Math.min(100, (stats.total / maxGiftsAllowed) * 100)}%` }}
-            />
-          </div>
-        </div>
-
-        {isLimitReached && (
-          <div className="flex items-center gap-2">
-            <Badge variant="claimed">Limit Reached</Badge>
-            <Link
-              to="/dashboard/billing"
-              className="text-xs font-bold text-burgundy-900 hover:underline flex items-center gap-1"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-champagne-500" />
-              Upgrade to Premium
-            </Link>
-          </div>
-        )}
       </div>
 
       {/* Filter and Search Bar */}

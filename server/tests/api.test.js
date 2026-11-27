@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const app = require('../src/app');
 const { seedPlans } = require('../src/scripts/seed');
-const { User, WeddingTenant, GiftItem, Plan, Subscription } = require('../src/models');
+const { User, WeddingTenant, GiftItem, Plan } = require('../src/models');
 
 let mongoServer;
 
@@ -19,7 +19,7 @@ afterAll(async () => {
   await mongoServer.stop();
 });
 
-describe('WedWish Multi-Tenant SaaS Platform API Test Suite', () => {
+describe('WedWish Free Multi-Tenant SaaS Platform API Test Suite', () => {
   let user1Token, user1Id, tenant1Id, tenant1Slug, gift1Id;
   let user2Token, user2Id, tenant2Id, tenant2Slug, gift2Id;
 
@@ -67,7 +67,7 @@ describe('WedWish Multi-Tenant SaaS Platform API Test Suite', () => {
   });
 
   // 4. User 1 Onboarding & Wedding Tenant Creation
-  test('POST /api/v1/weddings/onboarding creates Tenant 1 with default Free plan', async () => {
+  test('POST /api/v1/weddings/onboarding creates Tenant 1 with all features free', async () => {
     const res = await request(app)
       .post('/api/v1/weddings/onboarding')
       .set('Authorization', `Bearer ${user1Token}`)
@@ -268,46 +268,8 @@ describe('WedWish Multi-Tenant SaaS Platform API Test Suite', () => {
     expect(claim.guestPhone).toBe('+919988776655');
   });
 
-  // 11. SUBSCRIPTION ENTITLEMENTS & PLAN LIMITS
-  test('Entitlements: Free plan user is blocked from CSV claims export', async () => {
-    const res = await request(app)
-      .get('/api/v1/claims/export')
-      .set('Authorization', `Bearer ${user1Token}`);
-
-    expect(res.status).toBe(403);
-    expect(res.body.success).toBe(false);
-    expect(res.body.requiresUpgrade).toBe(true);
-  });
-
-  // 12. PLAN UPGRADE & BILLING FLOW
-  test('Billing: Tenant 1 initiates checkout to Premium and verifies payment', async () => {
-    // Checkout
-    const checkoutRes = await request(app)
-      .post('/api/v1/billing/checkout')
-      .set('Authorization', `Bearer ${user1Token}`)
-      .send({ planSlug: 'premium' });
-
-    expect(checkoutRes.status).toBe(200);
-    expect(checkoutRes.body.data.orderId).toBeDefined();
-
-    const { orderId } = checkoutRes.body.data;
-
-    // Verify payment
-    const verifyRes = await request(app)
-      .post('/api/v1/billing/verify')
-      .set('Authorization', `Bearer ${user1Token}`)
-      .send({
-        razorpay_order_id: orderId,
-        razorpay_payment_id: 'pay_test_premium_123',
-        razorpay_signature: 'sig_test_premium_123',
-        planSlug: 'premium',
-      });
-
-    expect(verifyRes.status).toBe(200);
-    expect(verifyRes.body.data.subscription.status).toBe('active');
-  });
-
-  test('Entitlements Unlocked: Upgraded Premium user CAN now export CSV', async () => {
+  // 11. FREE CSV EXPORT FOR ALL COUPLES
+  test('Free Feature: All couples can export CSV claims without any paywall', async () => {
     const res = await request(app)
       .get('/api/v1/claims/export')
       .set('Authorization', `Bearer ${user1Token}`);
@@ -316,5 +278,16 @@ describe('WedWish Multi-Tenant SaaS Platform API Test Suite', () => {
     expect(res.headers['content-type']).toContain('text/csv');
     expect(res.text).toContain('Vikram Mehta');
     expect(res.text).toContain('Dutch Oven Set');
+  });
+
+  // 12. FREE ANALYTICS FOR ALL COUPLES
+  test('Free Feature: All couples can view analytics without restriction', async () => {
+    const res = await request(app)
+      .get('/api/v1/dashboard/analytics')
+      .set('Authorization', `Bearer ${user1Token}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.isUnlocked).toBe(true);
+    expect(res.body.data.categoryBreakdown).toBeDefined();
   });
 });

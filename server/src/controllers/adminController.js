@@ -1,54 +1,30 @@
 const {
   User,
   WeddingTenant,
-  Subscription,
-  Plan,
-  Payment,
-  PaymentWebhookEvent,
+  GiftItem,
   PlatformSettings,
   ActivityLog,
 } = require('../models');
 const { logActivity } = require('../services/auditService');
 
 /**
- * Super Admin Dashboard Overview
+ * Super Admin Dashboard Overview (100% Free Platform)
  */
 const getAdminDashboard = async (req, res, next) => {
   try {
     const [
       totalCouples,
       totalUsers,
-      allSubscriptions,
-      allPayments,
+      totalGifts,
+      claimedGifts,
       recentUsers,
-      plans,
     ] = await Promise.all([
       WeddingTenant.countDocuments({ status: { $ne: 'deleted' } }),
       User.countDocuments({ isActive: true }),
-      Subscription.find({ status: 'active' }).populate('plan'),
-      Payment.find(),
+      GiftItem.countDocuments(),
+      GiftItem.countDocuments({ isClaimed: true }),
       User.find().sort({ createdAt: -1 }).limit(10).select('-passwordHash'),
-      Plan.find(),
     ]);
-
-    // Calculate plan tier counts
-    const planCounts = {
-      free: 0,
-      premium: 0,
-      pro: 0,
-    };
-
-    allSubscriptions.forEach((sub) => {
-      const slug = sub.plan?.slug;
-      if (slug && planCounts[slug] !== undefined) {
-        planCounts[slug] += 1;
-      }
-    });
-
-    // Calculate revenue
-    const successfulPayments = allPayments.filter((p) => p.status === 'successful');
-    const failedPayments = allPayments.filter((p) => p.status === 'failed');
-    const totalRevenue = successfulPayments.reduce((acc, p) => acc + (p.amount || 0), 0);
 
     return res.status(200).json({
       success: true,
@@ -56,16 +32,10 @@ const getAdminDashboard = async (req, res, next) => {
         metrics: {
           totalCouples,
           totalUsers,
-          activeSubscriptions: allSubscriptions.length,
-          freeUsers: planCounts.free,
-          premiumUsers: planCounts.premium,
-          proUsers: planCounts.pro,
-          totalRevenue,
-          totalPayments: allPayments.length,
-          successfulPayments: successfulPayments.length,
-          failedPayments: failedPayments.length,
+          totalGifts,
+          claimedGifts,
+          availableGifts: Math.max(0, totalGifts - claimedGifts),
         },
-        plans,
         recentUsers,
       },
     });
@@ -100,10 +70,6 @@ const getTenants = async (req, res, next) => {
 
     const tenants = await WeddingTenant.find(query)
       .populate('owner', 'name email phone createdAt')
-      .populate({
-        path: 'subscription',
-        populate: { path: 'plan' },
-      })
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(parseInt(limit, 10));
@@ -169,90 +135,6 @@ const updateTenantStatus = async (req, res, next) => {
 };
 
 /**
- * Subscriptions & Payments
- */
-const getSubscriptions = async (req, res, next) => {
-  try {
-    const subscriptions = await Subscription.find()
-      .populate('tenant', 'slug brideName groomName')
-      .populate('plan')
-      .sort({ createdAt: -1 })
-      .limit(100);
-
-    return res.status(200).json({
-      success: true,
-      data: {
-        subscriptions,
-      },
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-const getPayments = async (req, res, next) => {
-  try {
-    const payments = await Payment.find()
-      .populate('user', 'name email')
-      .populate('tenant', 'slug brideName groomName')
-      .populate('plan')
-      .sort({ createdAt: -1 })
-      .limit(100);
-
-    return res.status(200).json({
-      success: true,
-      data: {
-        payments,
-      },
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-/**
- * Plans Management
- */
-const getPlans = async (req, res, next) => {
-  try {
-    const plans = await Plan.find().sort({ sortOrder: 1 });
-    return res.status(200).json({
-      success: true,
-      data: { plans },
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-const updatePlan = async (req, res, next) => {
-  try {
-    const { id } = req.params;
-    const plan = await Plan.findByIdAndUpdate(id, { $set: req.body }, { new: true });
-
-    if (!plan) {
-      return res.status(404).json({ success: false, error: 'Plan not found.' });
-    }
-
-    await logActivity({
-      user: req.user._id,
-      action: 'PLAN_UPDATED',
-      category: 'admin',
-      details: { planSlug: plan.slug },
-      req,
-    });
-
-    return res.status(200).json({
-      success: true,
-      message: `Plan "${plan.name}" updated successfully.`,
-      data: { plan },
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-/**
  * Platform Settings
  */
 const getSettings = async (req, res, next) => {
@@ -301,10 +183,6 @@ module.exports = {
   getAdminDashboard,
   getTenants,
   updateTenantStatus,
-  getSubscriptions,
-  getPayments,
-  getPlans,
-  updatePlan,
   getSettings,
   updateSettings,
 };

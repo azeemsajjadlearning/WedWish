@@ -7,7 +7,6 @@ import {
   Settings,
   QrCode,
   BarChart3,
-  CreditCard,
   UserCheck,
   ExternalLink,
   LogOut,
@@ -30,12 +29,8 @@ export const DashboardLayout = () => {
     { name: 'Wedding Settings', href: '/dashboard/settings', icon: Settings },
     { name: 'QR Invitation', href: '/dashboard/qr-invitation', icon: QrCode },
     { name: 'Analytics', href: '/dashboard/analytics', icon: BarChart3 },
-    { name: 'Subscription & Billing', href: '/dashboard/billing', icon: CreditCard },
     { name: 'Account & Security', href: '/dashboard/account', icon: UserCheck },
   ];
-
-  const planSlug = tenant?.subscription?.plan?.slug || 'free';
-  const planName = tenant?.subscription?.plan?.name || 'Free';
 
   return (
     <div className="min-h-screen bg-warmBeige flex flex-col md:flex-row">
@@ -79,7 +74,9 @@ export const DashboardLayout = () => {
                   <p className="text-xs font-semibold text-burgundy-900 truncate">
                     {tenant.brideName} & {tenant.groomName}
                   </p>
-                  <Badge variant={planSlug}>{planName}</Badge>
+                  <span className="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">
+                    Free
+                  </span>
                 </div>
                 <p className="text-[11px] text-neutral-500 truncate mb-2">
                   /{tenant.slug}
