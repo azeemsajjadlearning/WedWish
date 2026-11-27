@@ -16,6 +16,35 @@ app.use(
   })
 );
 
+// Auto-connect database and auto-seed on demand (essential for serverless & Vercel Services)
+const { connectDB } = require('./config/db');
+let isSeeded = false;
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    if (!isSeeded) {
+      try {
+        const { seedPlans, seedAdmin, seedSettings } = require('./scripts/seed');
+        await seedPlans();
+        await seedSettings();
+        if (env.ADMIN_EMAIL && env.ADMIN_PASSWORD) {
+          await seedAdmin();
+        }
+        isSeeded = true;
+      } catch (seedErr) {
+        console.warn('Auto-seed check note:', seedErr.message);
+      }
+    }
+    next();
+  } catch (err) {
+    console.error('Database connection error:', err.message);
+    return res.status(500).json({
+      success: false,
+      error: 'Database connection failed. Please ensure MONGODB_URI is configured.',
+    });
+  }
+});
+
 // CORS configuration: Support development and production origins
 const allowedOrigins = [
   env.CLIENT_URL,

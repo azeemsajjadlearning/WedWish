@@ -53,8 +53,9 @@ const shutdown = async (signal) => {
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 process.on('SIGINT', () => shutdown('SIGINT'));
 
-if (require.main === module) {
+if (require.main === module || !process.env.VERCEL) {
   startServer();
 }
 
-module.exports = { app, startServer };
+app.startServer = startServer;
+module.exports = app;
