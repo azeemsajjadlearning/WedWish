@@ -88,6 +88,21 @@ app.use('/api/*', (req, res) => {
   });
 });
 
+// SPA fallback for all non-API web routes (ensures /w/:slug, /dashboard, etc. never 404)
+const path = require('path');
+const fs = require('fs');
+
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api')) {
+    return next();
+  }
+  const indexPath = path.join(__dirname, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    return res.sendFile(indexPath);
+  }
+  return res.status(200).send(`<!doctype html><html><head><meta http-equiv="refresh" content="0; url=/" /></head><body>Redirecting to WedWish...</body></html>`);
+});
+
 // Centralized error handling middleware
 app.use(errorHandler);
 
