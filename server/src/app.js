@@ -9,12 +9,31 @@ const env = require('./config/env');
 
 const app = express();
 
-// Security Headers
+// Security Headers & Content Security Policy
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+        fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
+        imgSrc: ["'self'", "data:", "blob:", "https:"],
+        connectSrc: ["'self'", "https:", "wss:", "http://localhost:*", "ws://localhost:*"],
+        frameSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        upgradeInsecureRequests: [],
+      },
+    },
   })
 );
+
+// Permissions Policy: explicitly permit unload to prevent browser extension and DevTools inspector violations
+app.use((req, res, next) => {
+  res.setHeader('Permissions-Policy', 'unload=*');
+  next();
+});
 
 // Auto-connect database and auto-seed on demand (essential for serverless & Vercel Services)
 const { connectDB } = require('./config/db');
