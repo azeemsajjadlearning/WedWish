@@ -392,6 +392,13 @@ const previewLink = async (req, res, next) => {
     }
 
     try {
+      let asin = null;
+      // Direct ASIN pattern check from input URL
+      const directAsinMatch = cleanUrl.match(/(?:\/dp\/|\/gp\/product\/|\/d\/|[?&]asin=|[?&]pd_rd_i=)([A-Z0-9]{10})/i);
+      if (directAsinMatch && directAsinMatch[1]) {
+        asin = directAsinMatch[1].toUpperCase();
+      }
+
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 8000);
 
@@ -407,18 +414,33 @@ const previewLink = async (req, res, next) => {
       });
       clearTimeout(timeoutId);
 
+      // Check if redirect target URL (e.g. from amzn.in or amzn.to short links) contains ASIN
+      if (!asin && response.url) {
+        const redirAsinMatch = response.url.match(/(?:\/dp\/|\/gp\/product\/|\/d\/|[?&]asin=|[?&]pd_rd_i=)([A-Z0-9]{10})/i);
+        if (redirAsinMatch && redirAsinMatch[1]) {
+          asin = redirAsinMatch[1].toUpperCase();
+        }
+      }
+
       const html = await response.text();
 
       let imageUrl = null;
       let title = null;
 
-      // 1. Amazon high-res product image matches
-      const amzHires = html.match(/data-old-hires=["\x27]([^"\x27]+)["\x27]/i)
-        || html.match(/id=["\x27]landingImage["\x27][^>]*src=["\x27]([^"\x27]+)["\x27]/i)
-        || html.match(/"large":"([^"]+)"/i)
-        || html.match(/"mainUrl":"([^"]+)"/i);
-      if (amzHires && amzHires[1] && amzHires[1].startsWith('http')) {
-        imageUrl = amzHires[1];
+      // If Amazon ASIN is discovered, use direct high-resolution Amazon image CDN
+      if (asin) {
+        imageUrl = `https://images-na.ssl-images-amazon.com/images/P/${asin}.01._SCLZZZZZZZ_.jpg`;
+      }
+
+      // 1. Amazon high-res product image matches in HTML
+      if (!imageUrl) {
+        const amzHires = html.match(/data-old-hires=["\x27]([^"\x27]+)["\x27]/i)
+          || html.match(/id=["\x27]landingImage["\x27][^>]*src=["\x27]([^"\x27]+)["\x27]/i)
+          || html.match(/"large":"([^"]+)"/i)
+          || html.match(/"mainUrl":"([^"]+)"/i);
+        if (amzHires && amzHires[1] && amzHires[1].startsWith('http')) {
+          imageUrl = amzHires[1];
+        }
       }
 
       // 2. OpenGraph Image
@@ -452,7 +474,20 @@ const previewLink = async (req, res, next) => {
         || html.match(/<meta[^>]*property=["\x27]og:title["\x27][^>]*content=["\x27]([^"\x27]+)["\x27]/i)
         || html.match(/<title>([\s\S]*?)<\/title>/i);
       if (titleMatch && titleMatch[1]) {
-        title = titleMatch[1].replace(/<[^>]+>/g, '').replace(/(\r\n|\n|\r)/gm, ' ').trim();
+        const rawTitle = titleMatch[1].replace(/<[^>]+>/g, '').replace(/(\r\n|\n|\r)/gm, ' ').trim();
+        // Discard generic robot / captcha page titles
+        if (!/^(Amazon\.[a-z.]+|Bot Check|Security Check)$/i.test(rawTitle)) {
+          title = rawTitle;
+        }
+      }
+
+      // If title is still null, extract from URL slug (e.g. /Product-Name-Slug/dp/...)
+      if (!title) {
+        const targetUrl = response.url || cleanUrl;
+        const slugTitleMatch = targetUrl.match(/amazon\.[a-z.]+\/([a-zA-Z0-9-%+]+)\/dp\//i);
+        if (slugTitleMatch && slugTitleMatch[1]) {
+          title = decodeURIComponent(slugTitleMatch[1]).replace(/[-_+]+/g, ' ').trim();
+        }
       }
 
       return res.status(200).json({
