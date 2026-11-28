@@ -7,6 +7,9 @@ import {
   Trash2,
   RotateCcw,
   ExternalLink,
+  Loader2,
+  RefreshCw,
+  X,
 } from 'lucide-react';
 import apiClient from '../../api/client';
 import { Modal } from '../../components/common/Modal';
@@ -25,6 +28,7 @@ export const GiftManagerPage = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingGift, setEditingGift] = useState(null);
   const [formLoading, setFormLoading] = useState(false);
+  const [fetchingLink, setFetchingLink] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     category: 'Kitchen & Dining',
@@ -88,6 +92,28 @@ export const GiftManagerPage = () => {
       imageUrl: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80',
     });
     setModalOpen(true);
+  };
+
+  const handleFetchProductLink = async (url) => {
+    if (!url || !url.trim() || !/^https?:\/\//i.test(url.trim())) return;
+    setFetchingLink(true);
+    try {
+      const res = await apiClient.post('/gifts/preview-link', { url: url.trim() });
+      if (res.data?.success && res.data.data?.imageUrl) {
+        setFormData((prev) => ({
+          ...prev,
+          imageUrl: res.data.data.imageUrl,
+          title: prev.title?.trim() ? prev.title : (res.data.data.title || prev.title),
+        }));
+        toast.success('Product image detected from link!');
+      } else {
+        toast.info('No product image detected. You can keep the default image.');
+      }
+    } catch {
+      toast.info('Could not auto-fetch image from this link.');
+    } finally {
+      setFetchingLink(false);
+    }
   };
 
   const openEditModal = (gift) => {
@@ -414,22 +440,47 @@ export const GiftManagerPage = () => {
             </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-semibold text-neutral-700 mb-1">
-              Product Link (Store / Reference) <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
-            </label>
-            <input
-              type="url"
-              value={formData.productLink}
-              onChange={(e) => setFormData({ ...formData, productLink: e.target.value })}
-              placeholder="https://amazon.in/..."
-              className="w-full px-4 py-2.5 bg-champagne-50/40 border border-champagne-300 rounded-xl text-sm focus:ring-2 focus:ring-burgundy-700"
-            />
+          {/* Product Reference Link with Auto-Fetch */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <label className="block text-sm font-semibold text-neutral-700">
+                Product Link (Store / Reference) <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
+              </label>
+              {fetchingLink && (
+                <span className="text-xs text-burgundy-800 flex items-center gap-1 font-semibold animate-pulse">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" /> Fetching image...
+                </span>
+              )}
+            </div>
+
+            <div className="flex gap-2">
+              <input
+                type="url"
+                value={formData.productLink}
+                onChange={(e) => setFormData({ ...formData, productLink: e.target.value })}
+                onBlur={(e) => handleFetchProductLink(e.target.value)}
+                placeholder="https://amazon.in/dp/... or store URL"
+                className="flex-1 px-4 py-2.5 bg-champagne-50/40 border border-champagne-300 rounded-xl text-sm focus:ring-2 focus:ring-burgundy-700"
+              />
+              <button
+                type="button"
+                disabled={fetchingLink || !formData.productLink}
+                onClick={() => handleFetchProductLink(formData.productLink)}
+                className="px-3 py-2 rounded-xl bg-champagne-200 border border-champagne-400 text-burgundy-950 font-semibold text-xs hover:bg-champagne-300 transition-colors disabled:opacity-50 flex items-center gap-1.5 shrink-0"
+              >
+                {fetchingLink ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
+                <span>Fetch Image</span>
+              </button>
+            </div>
+            <p className="text-[11px] text-neutral-500">
+              Entering a link automatically fetches the product picture and name.
+            </p>
           </div>
 
-          <div>
-            <label className="block text-sm font-semibold text-neutral-700 mb-1">
-              Image URL <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
+          {/* Image URL & Thumbnail Preview */}
+          <div className="space-y-1.5">
+            <label className="block text-sm font-semibold text-neutral-700">
+              Image URL & Preview <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
             </label>
             <input
               type="url"
@@ -438,6 +489,25 @@ export const GiftManagerPage = () => {
               placeholder="https://..."
               className="w-full px-4 py-2.5 bg-champagne-50/40 border border-champagne-300 rounded-xl text-sm focus:ring-2 focus:ring-burgundy-700"
             />
+            {formData.imageUrl && (
+              <div className="mt-2 p-2 bg-champagne-50/60 rounded-xl border border-champagne-200 flex items-center gap-3">
+                <div className="w-12 h-12 rounded-lg bg-white border border-champagne-300 overflow-hidden shrink-0 flex items-center justify-center p-1">
+                  <img
+                    src={formData.imageUrl}
+                    alt="Product Preview"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80';
+                    }}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <span className="text-xs font-bold text-burgundy-950">Active Gift Thumbnail</span>
+                  <p className="text-[11px] text-neutral-500 truncate">{formData.imageUrl}</p>
+                </div>
+              </div>
+            )}
           </div>
 
           <div>

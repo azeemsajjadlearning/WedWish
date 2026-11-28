@@ -45,6 +45,19 @@ const completeOnboarding = async (req, res, next) => {
       });
     }
 
+    // Validate weddingDate is not in the past
+    if (weddingDate) {
+      const selectedDate = new Date(weddingDate);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (selectedDate < today) {
+        return res.status(400).json({
+          success: false,
+          error: 'Wedding date cannot be in the past. Please select a future date.',
+        });
+      }
+    }
+
     // Determine unique slug
     let chosenSlug = (customSlug || generateSlug(brideName, groomName)).toLowerCase().trim();
     chosenSlug = chosenSlug.replace(/[^a-z0-9-]/g, '-').replace(/(^-|-$)/g, '');
@@ -140,7 +153,18 @@ const updateMyWedding = async (req, res, next) => {
 
     if (brideName) tenant.brideName = brideName.trim();
     if (groomName) tenant.groomName = groomName.trim();
-    if (weddingDate) tenant.weddingDate = new Date(weddingDate);
+    if (weddingDate) {
+      const selectedDate = new Date(weddingDate);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (selectedDate < today) {
+        return res.status(400).json({
+          success: false,
+          error: 'Wedding date cannot be in the past. Please select a future date.',
+        });
+      }
+      tenant.weddingDate = selectedDate;
+    }
     if (venueName !== undefined) tenant.venueName = venueName.trim();
     if (venueAddress !== undefined) tenant.venueAddress = venueAddress.trim();
     if (googleMapsUrl !== undefined) tenant.googleMapsUrl = googleMapsUrl.trim();
@@ -250,6 +274,7 @@ const getPublicWedding = async (req, res, next) => {
       success: true,
       data: {
         wedding: publicData,
+        isOwnerPreview: Boolean(req.isOwnerPreview),
       },
     });
   } catch (error) {

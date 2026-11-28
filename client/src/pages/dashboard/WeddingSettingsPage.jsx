@@ -10,10 +10,30 @@ import {
   ExternalLink,
   CheckCircle,
   AlertCircle,
+  Image as ImageIcon,
 } from 'lucide-react';
 import apiClient from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { toast } from 'sonner';
+
+const COVER_PRESETS = [
+  {
+    name: 'Palace Mandap',
+    url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80',
+  },
+  {
+    name: 'Royal Courtyard',
+    url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=80',
+  },
+  {
+    name: 'Champagne Floral',
+    url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=80',
+  },
+  {
+    name: 'Regal Celebration',
+    url: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=80',
+  },
+];
 
 export const WeddingSettingsPage = () => {
   const { tenant, updateTenant } = useAuth();
@@ -60,6 +80,13 @@ export const WeddingSettingsPage = () => {
 
   const handleSave = async (e) => {
     e.preventDefault();
+    if (formData.weddingDate) {
+      const today = new Date().toISOString().split('T')[0];
+      if (formData.weddingDate < today) {
+        toast.error('Wedding date cannot be in the past. Please select a future date.');
+        return;
+      }
+    }
     setSaving(true);
     try {
       const res = await apiClient.put('/weddings/me', formData);
@@ -170,15 +197,19 @@ export const WeddingSettingsPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-1">Wedding Date</label>
+            <label className="block text-sm font-medium text-neutral-700 mb-1">
+              Wedding Date <span className="text-burgundy-700">*</span>
+            </label>
             <input
               type="date"
               name="weddingDate"
               required
+              min={new Date().toISOString().split('T')[0]}
               value={formData.weddingDate}
               onChange={handleChange}
               className="w-full px-4 py-2.5 bg-champagne-50/40 border border-champagne-300 rounded-xl text-sm focus:ring-2 focus:ring-burgundy-700"
             />
+            <p className="text-xs text-neutral-500 mt-1">Please select today or a future date for your wedding celebration.</p>
           </div>
         </div>
 
@@ -271,15 +302,73 @@ export const WeddingSettingsPage = () => {
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-neutral-700 mb-1">Cover Photograph URL</label>
+          {/* Cover Photograph with Presets & Live Preview */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <label className="block text-sm font-medium text-neutral-700">Cover Photograph URL</label>
+              <span className="text-xs text-burgundy-800 font-semibold">Live Preview Below</span>
+            </div>
             <input
               type="url"
               name="coverImage"
               value={formData.coverImage}
               onChange={handleChange}
+              placeholder="https://images.unsplash.com/..."
               className="w-full px-4 py-2.5 bg-champagne-50/40 border border-champagne-300 rounded-xl text-sm focus:ring-2 focus:ring-burgundy-700"
             />
+
+            {/* Presets */}
+            <div>
+              <p className="text-xs text-neutral-500 mb-2">Or select from curated luxury wedding photography:</p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {COVER_PRESETS.map((preset) => (
+                  <button
+                    key={preset.name}
+                    type="button"
+                    onClick={() => setFormData((prev) => ({ ...prev, coverImage: preset.url }))}
+                    className={`text-xs px-2.5 py-1.5 rounded-lg border text-left transition-all truncate flex items-center gap-1.5 ${
+                      formData.coverImage === preset.url
+                        ? 'bg-burgundy-900 text-champagne-200 border-burgundy-900 font-semibold'
+                        : 'bg-white text-neutral-700 border-champagne-300 hover:bg-champagne-50'
+                    }`}
+                  >
+                    <ImageIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{preset.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Live Cover Preview */}
+            <div className="mt-3 overflow-hidden rounded-2xl border-2 border-champagne-300 shadow-sm relative bg-neutral-900 aspect-[16/7] max-h-56">
+              {formData.coverImage ? (
+                <img
+                  src={formData.coverImage}
+                  alt="Wedding Cover Preview"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = COVER_PRESETS[0].url;
+                  }}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center text-neutral-400 bg-neutral-800">
+                  <ImageIcon className="w-8 h-8 mb-1" />
+                  <span className="text-xs">No cover photograph provided</span>
+                </div>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent flex flex-col justify-end p-4 text-white">
+                <span className="text-[10px] uppercase tracking-widest text-champagne-300 font-semibold mb-0.5">
+                  Public Website Banner Preview
+                </span>
+                <h3 className="font-serif font-bold text-lg sm:text-xl text-champagne-100 drop-shadow">
+                  {formData.brideName || 'Bride'} & {formData.groomName || 'Groom'}
+                </h3>
+                <p className="text-xs text-neutral-200 drop-shadow">
+                  {formData.weddingDate ? new Date(formData.weddingDate).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }) : 'Wedding Date'}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 

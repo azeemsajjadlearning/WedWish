@@ -13,6 +13,7 @@ import {
   MessageSquare,
   AlertCircle,
   Share2,
+  RefreshCw,
 } from 'lucide-react';
 import apiClient from '../../api/client';
 import { Modal } from '../../components/common/Modal';
@@ -26,6 +27,7 @@ export const PublicRegistryPage = () => {
   const [stats, setStats] = useState({ total: 0, claimed: 0, available: 0 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [isOwnerPreview, setIsOwnerPreview] = useState(false);
 
   // Filters
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -57,12 +59,18 @@ export const PublicRegistryPage = () => {
       setLoading(true);
       setError(null);
 
+      const cleanSlug = (slug || '').toLowerCase().trim();
+      if (!cleanSlug) {
+        throw new Error('Wedding registry slug is required');
+      }
+
       // Fetch public wedding details
-      const weddingRes = await apiClient.get(`/weddings/${slug}`);
-      if (!weddingRes.data.success) {
+      const weddingRes = await apiClient.get(`/weddings/${cleanSlug}`);
+      if (!weddingRes.data?.success) {
         throw new Error('Wedding registry not found');
       }
       setWedding(weddingRes.data.data.wedding);
+      setIsOwnerPreview(Boolean(weddingRes.data.data.isOwnerPreview));
 
       // Fetch public gifts
       const params = {};
@@ -70,13 +78,18 @@ export const PublicRegistryPage = () => {
       if (availability !== 'all') params.availability = availability;
       if (search) params.search = search;
 
-      const giftsRes = await apiClient.get(`/weddings/${slug}/gifts`, { params });
+      const giftsRes = await apiClient.get(`/weddings/${cleanSlug}/gifts`, { params });
       if (giftsRes.data.success) {
         setGifts(giftsRes.data.data.gifts);
         setStats(giftsRes.data.data.stats);
       }
     } catch (err) {
-      setError(err.message || 'Wedding registry not found or is currently private.');
+      setError({
+        isNetwork: !err.response,
+        isUnpublished: err.response?.data?.isUnpublished,
+        status: err.response?.status,
+        message: err.response?.data?.error || err.message || 'Wedding registry not found or is currently private.',
+      });
     } finally {
       setLoading(false);
     }
@@ -165,29 +178,64 @@ export const PublicRegistryPage = () => {
   }
 
   if (error || !wedding) {
+    const isNetwork = error?.isNetwork;
+    const isUnpublished = error?.isUnpublished;
+
     return (
       <div className="min-h-screen bg-ivory flex flex-col items-center justify-center p-6 text-center">
         <div className="w-16 h-16 rounded-full bg-burgundy-100 text-burgundy-900 flex items-center justify-center mb-4">
           <AlertCircle className="w-8 h-8" />
         </div>
+        
         <h1 className="text-2xl sm:text-3xl font-serif font-bold text-burgundy-900 mb-2">
-          Wedding Registry Not Found
+          {isNetwork
+            ? 'Connection Error'
+            : isUnpublished
+            ? 'Wedding Registry Currently Unpublished'
+            : 'Wedding Registry Not Found'}
         </h1>
+        
         <p className="text-sm text-neutral-600 max-w-md mb-6">
-          This wedding registry is either private, unpublished, or the link provided is invalid.
+          {isNetwork
+            ? 'Could not connect to the WedWish registry service. Please check your internet connection or click Try Again.'
+            : isUnpublished
+            ? 'The couple has not made this registry public yet. Please check back soon or contact the couple.'
+            : error?.message || 'This wedding registry is either private, unpublished, or the link provided is invalid.'}
         </p>
-        <Link
-          to="/"
-          className="px-6 py-2.5 rounded-xl bg-burgundy-900 text-champagne-200 font-semibold text-sm hover:bg-burgundy-950 transition-colors"
-        >
-          Return to WedWish Home
-        </Link>
+
+        <div className="flex flex-col sm:flex-row items-center gap-3">
+          {isNetwork && (
+            <button
+              onClick={fetchWeddingAndGifts}
+              className="px-6 py-2.5 rounded-xl bg-champagne-300 text-burgundy-950 font-bold text-sm hover:bg-champagne-400 transition-colors flex items-center gap-2 border border-champagne-400 shadow-sm"
+            >
+              <RefreshCw className="w-4 h-4" />
+              Try Again
+            </button>
+          )}
+          <Link
+            to="/"
+            className="px-6 py-2.5 rounded-xl bg-burgundy-900 text-champagne-200 font-semibold text-sm hover:bg-burgundy-950 transition-colors shadow-sm"
+          >
+            Return to WedWish Home
+          </Link>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-ivory text-neutral-800 selection:bg-champagne-300 selection:text-burgundy-950">
+      {/* Owner Preview Banner if wedding is unpublished but accessed by owner */}
+      {(isOwnerPreview || !wedding.isPublished) && (
+        <div className="bg-champagne-300 border-b border-champagne-400 px-4 py-2.5 text-center text-xs font-semibold text-burgundy-950 flex flex-wrap items-center justify-center gap-2">
+          <span>👀 Couple Preview Mode: This registry is currently unpublished to the general public. Only you can view it.</span>
+          <Link to="/dashboard/settings" className="underline font-bold text-burgundy-900 hover:text-black">
+            Go to Settings to Publish →
+          </Link>
+        </div>
+      )}
+
       {/* Public Wedding Navbar */}
       <header className="sticky top-0 z-30 bg-ivory/95 backdrop-blur-md border-b border-champagne-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">

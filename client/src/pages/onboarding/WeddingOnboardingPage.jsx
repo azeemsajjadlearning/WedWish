@@ -11,17 +11,43 @@ import {
   CheckCircle,
   Upload,
   ExternalLink,
+  Image as ImageIcon,
+  Loader2,
+  RefreshCw,
+  X,
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import apiClient from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { toast } from 'sonner';
 
+const COVER_PRESETS = [
+  {
+    name: 'Palace Mandap',
+    url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80',
+  },
+  {
+    name: 'Royal Courtyard',
+    url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=80',
+  },
+  {
+    name: 'Champagne Floral',
+    url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=80',
+  },
+  {
+    name: 'Regal Celebration',
+    url: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=80',
+  },
+];
+
+const DEFAULT_GIFT_IMAGE = 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80';
+
 export const WeddingOnboardingPage = () => {
   const { user, refreshUser } = useAuth();
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [fetchingProductImage, setFetchingProductImage] = useState(false);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -44,6 +70,7 @@ export const WeddingOnboardingPage = () => {
       estimatedPrice: '',
       productLink: '',
       notes: '',
+      imageUrl: '',
     },
     // Step 5
     customSlug: '',
@@ -60,10 +87,42 @@ export const WeddingOnboardingPage = () => {
 
   const previewPublicUrl = `${window.location.origin}/w/${generatedSlug}`;
 
+  const handleFetchProductLink = async (url) => {
+    if (!url || !url.trim() || !/^https?:\/\//i.test(url.trim())) return;
+    setFetchingProductImage(true);
+    try {
+      const res = await apiClient.post('/gifts/preview-link', { url: url.trim() });
+      if (res.data?.success && res.data.data?.imageUrl) {
+        setFormData((prev) => ({
+          ...prev,
+          firstGift: {
+            ...prev.firstGift,
+            imageUrl: res.data.data.imageUrl,
+            title: prev.firstGift.title?.trim() ? prev.firstGift.title : (res.data.data.title || prev.firstGift.title),
+          },
+        }));
+        toast.success('Product image detected and loaded!');
+      } else {
+        toast.info('No product image detected. WedWish default gift image will be used.');
+      }
+    } catch {
+      toast.info('Could not auto-fetch image. WedWish default gift image will be used.');
+    } finally {
+      setFetchingProductImage(false);
+    }
+  };
+
   const handleNext = () => {
-    if (currentStep === 1 && (!formData.brideName || !formData.groomName || !formData.weddingDate)) {
-      toast.error('Please enter both bride and groom names, and the wedding date.');
-      return;
+    if (currentStep === 1) {
+      if (!formData.brideName?.trim() || !formData.groomName?.trim() || !formData.weddingDate) {
+        toast.error('Please enter both bride and groom names, and the wedding date.');
+        return;
+      }
+      const today = new Date().toISOString().split('T')[0];
+      if (formData.weddingDate < today) {
+        toast.error('Wedding date cannot be in the past. Please select a future date.');
+        return;
+      }
     }
     if (currentStep === 4) {
       if (!formData.firstGift.title?.trim()) {
@@ -205,14 +264,18 @@ export const WeddingOnboardingPage = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-neutral-700 mb-1">Wedding Date</label>
+                <label className="block text-sm font-semibold text-neutral-700 mb-1">
+                  Wedding Date <span className="text-burgundy-700">*</span>
+                </label>
                 <input
                   type="date"
                   required
+                  min={new Date().toISOString().split('T')[0]}
                   value={formData.weddingDate}
                   onChange={(e) => setFormData({ ...formData, weddingDate: e.target.value })}
                   className="w-full px-4 py-3 bg-champagne-50/40 border border-champagne-300 rounded-xl focus:ring-2 focus:ring-burgundy-700 text-sm font-medium"
                 />
+                <p className="text-xs text-neutral-500 mt-1">Please select today or a future date for your wedding ceremony.</p>
               </div>
             </div>
           )}
@@ -307,16 +370,74 @@ export const WeddingOnboardingPage = () => {
                 />
               </div>
 
-              <div>
-                <label className="block text-sm font-semibold text-neutral-700 mb-1">Cover Photograph URL</label>
+              {/* Cover Photograph Section with Presets & Live Preview */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-semibold text-neutral-700">Cover Photograph URL</label>
+                  <span className="text-xs text-burgundy-800 font-medium">Live Preview Below</span>
+                </div>
+                
                 <input
                   type="url"
                   value={formData.coverImage}
                   onChange={(e) => setFormData({ ...formData, coverImage: e.target.value })}
-                  placeholder="https://..."
+                  placeholder="https://images.unsplash.com/..."
                   className="w-full px-4 py-3 bg-champagne-50/40 border border-champagne-300 rounded-xl focus:ring-2 focus:ring-burgundy-700 text-sm font-medium"
                 />
-                <p className="text-xs text-neutral-500 mt-1">You can also upload a custom file later from settings.</p>
+
+                {/* Preset Photography Chips */}
+                <div>
+                  <p className="text-xs text-neutral-500 mb-2">Or choose a luxury wedding backdrop preset:</p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {COVER_PRESETS.map((preset) => (
+                      <button
+                        key={preset.name}
+                        type="button"
+                        onClick={() => setFormData({ ...formData, coverImage: preset.url })}
+                        className={`text-xs px-2.5 py-1.5 rounded-lg border text-left transition-all truncate flex items-center gap-1.5 ${
+                          formData.coverImage === preset.url
+                            ? 'bg-burgundy-900 text-champagne-200 border-burgundy-900 font-semibold'
+                            : 'bg-white text-neutral-700 border-champagne-300 hover:bg-champagne-50'
+                        }`}
+                      >
+                        <ImageIcon className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">{preset.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Live Preview Display Box */}
+                <div className="mt-3 overflow-hidden rounded-2xl border-2 border-champagne-300 shadow-md relative bg-neutral-900 aspect-[16/7] max-h-56">
+                  {formData.coverImage ? (
+                    <img
+                      src={formData.coverImage}
+                      alt="Wedding Cover Preview"
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = COVER_PRESETS[0].url;
+                      }}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center text-neutral-400 bg-neutral-800">
+                      <ImageIcon className="w-8 h-8 mb-1" />
+                      <span className="text-xs">No cover image provided</span>
+                    </div>
+                  )}
+                  {/* Subtle Elegant Overlay Banner */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-4 text-white">
+                    <span className="text-[10px] uppercase tracking-widest text-champagne-300 font-semibold mb-0.5">
+                      Live Cover Preview
+                    </span>
+                    <h3 className="font-serif font-bold text-lg sm:text-xl text-champagne-100 drop-shadow">
+                      {formData.brideName || 'Bride'} & {formData.groomName || 'Groom'}
+                    </h3>
+                    <p className="text-xs text-neutral-200 drop-shadow">
+                      {formData.weddingDate ? new Date(formData.weddingDate).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }) : 'Wedding Date'}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           )}
@@ -399,22 +520,98 @@ export const WeddingOnboardingPage = () => {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-sm font-semibold text-neutral-700 mb-1">
-                  Product Reference Link <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
-                </label>
-                <input
-                  type="url"
-                  value={formData.firstGift.productLink}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      firstGift: { ...formData.firstGift, productLink: e.target.value },
-                    })
-                  }
-                  placeholder="https://amazon.in/dp/example (optional)"
-                  className="w-full px-4 py-3 bg-champagne-50/40 border border-champagne-300 rounded-xl focus:ring-2 focus:ring-burgundy-700 text-sm font-medium"
-                />
+              {/* Product Reference Link with Auto-Fetch */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="block text-sm font-semibold text-neutral-700">
+                    Product Reference Link <span className="text-xs font-normal text-neutral-400 font-sans ml-1">(Optional)</span>
+                  </label>
+                  {fetchingProductImage && (
+                    <span className="text-xs text-burgundy-800 flex items-center gap-1 font-semibold animate-pulse">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" /> Fetching product image...
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    value={formData.firstGift.productLink}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setFormData({
+                        ...formData,
+                        firstGift: { ...formData.firstGift, productLink: val },
+                      });
+                    }}
+                    onBlur={(e) => handleFetchProductLink(e.target.value)}
+                    placeholder="https://amzn.in/d/... or product link"
+                    className="flex-1 px-4 py-3 bg-champagne-50/40 border border-champagne-300 rounded-xl focus:ring-2 focus:ring-burgundy-700 text-sm font-medium"
+                  />
+                  <button
+                    type="button"
+                    disabled={fetchingProductImage || !formData.firstGift.productLink}
+                    onClick={() => handleFetchProductLink(formData.firstGift.productLink)}
+                    className="px-4 py-3 rounded-xl bg-champagne-200 border border-champagne-400 text-burgundy-950 font-semibold text-xs hover:bg-champagne-300 transition-colors disabled:opacity-50 flex items-center gap-1.5 shrink-0"
+                  >
+                    {fetchingProductImage ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <RefreshCw className="w-3.5 h-3.5" />
+                    )}
+                    <span>Fetch Image</span>
+                  </button>
+                </div>
+                <p className="text-xs text-neutral-500">
+                  Paste any Amazon or online store link — we will automatically fetch the high-resolution product image.
+                </p>
+
+                {/* Product Image Preview Card */}
+                <div className="mt-3 p-3 bg-champagne-50/60 rounded-xl border border-champagne-200 flex items-center gap-3">
+                  <div className="w-16 h-16 rounded-lg bg-white border border-champagne-300 overflow-hidden shrink-0 flex items-center justify-center p-1">
+                    <img
+                      src={formData.firstGift.imageUrl || DEFAULT_GIFT_IMAGE}
+                      alt="Gift Preview"
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = DEFAULT_GIFT_IMAGE;
+                      }}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-bold text-burgundy-950">
+                        {formData.firstGift.imageUrl ? 'Product Image Auto-Detected' : 'Default Gift Image'}
+                      </span>
+                      {formData.firstGift.imageUrl && (
+                        <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-800 font-semibold">
+                          Active
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-neutral-500 truncate mt-0.5">
+                      {formData.firstGift.imageUrl
+                        ? formData.firstGift.imageUrl
+                        : 'If no product link or image is detected, WedWish applies this elegant gift photo.'}
+                    </p>
+                  </div>
+                  {formData.firstGift.imageUrl && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFormData({
+                          ...formData,
+                          firstGift: { ...formData.firstGift, imageUrl: '' },
+                        })
+                      }
+                      title="Use default gift image instead"
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-red-700 hover:bg-red-50 transition-colors"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div>

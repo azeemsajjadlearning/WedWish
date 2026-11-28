@@ -370,6 +370,113 @@ const releaseClaim = async (req, res, next) => {
   }
 };
 
+/**
+ * Auto-extract product image and title from reference links (e.g. Amazon, Flipkart, etc.)
+ */
+const previewLink = async (req, res, next) => {
+  try {
+    const { url } = req.body;
+    if (!url || typeof url !== 'string' || !url.trim()) {
+      return res.status(400).json({
+        success: false,
+        error: 'Product URL is required.',
+      });
+    }
+
+    const cleanUrl = url.trim();
+    if (!/^https?:\/\//i.test(cleanUrl)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid product URL. Must begin with http:// or https://',
+      });
+    }
+
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+      const response = await fetch(cleanUrl, {
+        signal: controller.signal,
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+          'Accept-Language': 'en-US,en;q=0.9',
+        },
+        redirect: 'follow',
+      });
+      clearTimeout(timeoutId);
+
+      const html = await response.text();
+
+      let imageUrl = null;
+      let title = null;
+
+      // 1. Amazon high-res product image matches
+      const amzHires = html.match(/data-old-hires=["\x27]([^"\x27]+)["\x27]/i)
+        || html.match(/id=["\x27]landingImage["\x27][^>]*src=["\x27]([^"\x27]+)["\x27]/i)
+        || html.match(/"large":"([^"]+)"/i)
+        || html.match(/"mainUrl":"([^"]+)"/i);
+      if (amzHires && amzHires[1] && amzHires[1].startsWith('http')) {
+        imageUrl = amzHires[1];
+      }
+
+      // 2. OpenGraph Image
+      if (!imageUrl) {
+        const ogMatch = html.match(/<meta[^>]*property=["\x27]og:image["\x27][^>]*content=["\x27]([^"\x27]+)["\x27]/i)
+          || html.match(/<meta[^>]*content=["\x27]([^"\x27]+)["\x27][^>]*property=["\x27]og:image["\x27]/i);
+        if (ogMatch && ogMatch[1] && ogMatch[1].startsWith('http')) {
+          imageUrl = ogMatch[1];
+        }
+      }
+
+      // 3. Twitter Image
+      if (!imageUrl) {
+        const twMatch = html.match(/<meta[^>]*name=["\x27]twitter:image["\x27][^>]*content=["\x27]([^"\x27]+)["\x27]/i)
+          || html.match(/<meta[^>]*content=["\x27]([^"\x27]+)["\x27][^>]*name=["\x27]twitter:image["\x27]/i);
+        if (twMatch && twMatch[1] && twMatch[1].startsWith('http')) {
+          imageUrl = twMatch[1];
+        }
+      }
+
+      // 4. Link rel image_src
+      if (!imageUrl) {
+        const linkMatch = html.match(/<link[^>]*rel=["\x27]image_src["\x27][^>]*href=["\x27]([^"\x27]+)["\x27]/i);
+        if (linkMatch && linkMatch[1] && linkMatch[1].startsWith('http')) {
+          imageUrl = linkMatch[1];
+        }
+      }
+
+      // 5. Product title extraction
+      const titleMatch = html.match(/<span[^>]*id=["\x27]productTitle["\x27][^>]*>([\s\S]*?)<\/span>/i)
+        || html.match(/<meta[^>]*property=["\x27]og:title["\x27][^>]*content=["\x27]([^"\x27]+)["\x27]/i)
+        || html.match(/<title>([\s\S]*?)<\/title>/i);
+      if (titleMatch && titleMatch[1]) {
+        title = titleMatch[1].replace(/<[^>]+>/g, '').replace(/(\r\n|\n|\r)/gm, ' ').trim();
+      }
+
+      return res.status(200).json({
+        success: true,
+        data: {
+          imageUrl: imageUrl || null,
+          title: title || null,
+        },
+      });
+    } catch {
+      // Graceful fallback if link cannot be reached or bot-protected
+      return res.status(200).json({
+        success: true,
+        data: {
+          imageUrl: null,
+          title: null,
+        },
+      });
+    }
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getPublicGifts,
   claimGift,
@@ -378,4 +485,5 @@ module.exports = {
   updateGift,
   deleteGift,
   releaseClaim,
+  previewLink,
 };
