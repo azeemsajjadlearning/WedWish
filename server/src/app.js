@@ -80,6 +80,15 @@ if (env.NODE_ENV !== 'test') {
 // API version 1 routes
 app.use('/api/v1', routes);
 
+const path = require('path');
+const fs = require('fs');
+
+// Serve compiled static assets directly
+app.use('/assets', express.static(path.join(__dirname, 'assets'), {
+  maxAge: '1y',
+  immutable: true,
+}));
+
 // 404 Handler for unrecognized API routes
 app.use('/api/*', (req, res) => {
   res.status(404).json({
@@ -88,14 +97,8 @@ app.use('/api/*', (req, res) => {
   });
 });
 
-// SPA fallback for all non-API web routes (ensures /w/:slug, /dashboard, etc. never 404)
-const path = require('path');
-const fs = require('fs');
-
-app.get('*', (req, res, next) => {
-  if (req.path.startsWith('/api')) {
-    return next();
-  }
+// SPA fallback for all web pages (/w/:slug, /dashboard, /login, etc.)
+app.get('*', (req, res) => {
   const indexPath = path.join(__dirname, 'index.html');
   if (fs.existsSync(indexPath)) {
     return res.sendFile(indexPath);

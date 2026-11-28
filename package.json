@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "concurrently -n \"SERVER,CLIENT\" -c \"bgBlue.bold,bgMagenta.bold\" \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
     "start": "npm run start --workspace=server",
-    "build": "npm run build --workspace=shared && npm run build --workspace=client && node -e \"require('fs').copyFileSync('client/dist/index.html', 'server/src/index.html')\" && npm run build --workspace=server",
+    "build": "npm run build --workspace=shared && npm run build --workspace=client && node -e \"const fs=require('fs'); fs.copyFileSync('client/dist/index.html', 'server/src/index.html'); fs.cpSync('client/dist/assets', 'server/src/assets', {recursive:true});\" && npm run build --workspace=server",
     "build:client": "npm run build --workspace=client",
     "build:server": "npm run build --workspace=server",
     "preview": "npm run preview --workspace=client",
