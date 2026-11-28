@@ -4,7 +4,7 @@ const platformSettingsSchema = new mongoose.Schema(
   {
     platformName: {
       type: String,
-      default: 'WedWish',
+      default: 'Wedding Gift Registry',
     },
     logo: {
       type: String,
@@ -12,7 +12,7 @@ const platformSettingsSchema = new mongoose.Schema(
     },
     supportEmail: {
       type: String,
-      default: 'support@wedwish.com',
+      default: 'support@weddingregistry.internal',
     },
     defaultCurrency: {
       type: String,

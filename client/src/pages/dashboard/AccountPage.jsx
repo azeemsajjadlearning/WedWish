@@ -127,7 +127,7 @@ export const AccountPage = () => {
       {/* Logout */}
       <div className="p-6 bg-red-50/40 rounded-3xl border border-red-200 flex items-center justify-between">
         <div>
-          <h3 className="text-sm font-bold text-red-900">Sign Out of WedWish</h3>
+          <h3 className="text-sm font-bold text-red-900">Sign Out of Wedding Hub</h3>
           <p className="text-xs text-red-700 mt-0.5">End your current session on this device.</p>
         </div>
         <button

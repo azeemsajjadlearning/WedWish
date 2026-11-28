@@ -18,7 +18,7 @@ const apiClient = axios.create({
 
 // Attach Authorization Bearer token from localStorage if present
 apiClient.interceptors.request.use((config) => {
-  const token = localStorage.getItem('wedwish_access_token');
+  const token = localStorage.getItem('registry_auth_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -37,7 +37,7 @@ apiClient.interceptors.response.use(
 
     // If 401 unauthorized on protected route, clean up token
     if (error.response?.status === 401 && !window.location.pathname.startsWith('/login') && !window.location.pathname.startsWith('/w/')) {
-      localStorage.removeItem('wedwish_access_token');
+      localStorage.removeItem('registry_auth_token');
     }
 
     return Promise.reject(new Error(errorMsg));

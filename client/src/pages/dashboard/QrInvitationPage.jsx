@@ -44,7 +44,7 @@ export const QrInvitationPage = () => {
       ctx.drawImage(img, 20, 20);
       const pngFile = canvas.toDataURL('image/png');
       const downloadLink = document.createElement('a');
-      downloadLink.download = `wedwish-qr-${tenant?.slug}.png`;
+      downloadLink.download = `wedding-qr-${tenant?.slug}.png`;
       downloadLink.href = pngFile;
       downloadLink.click();
       toast.success('QR Code downloaded as PNG!');
@@ -183,10 +183,9 @@ export const QrInvitationPage = () => {
               "Your presence and blessings are our greatest joy. Should you wish to honor us with a gift, please scan to explore our curated registry."
             </p>
 
-            {/* Brand Watermark (Removable on Pro) */}
+            {/* Registry Note */}
             <div className="pt-2 border-t border-champagne-200 text-[10px] text-neutral-400 flex items-center justify-center gap-1">
-              <span>Registry Powered by</span>
-              <strong className="text-burgundy-900 font-serif">WedWish</strong>
+              <span>Curated Wedding Gift Registry</span>
             </div>
           </div>
         </div>

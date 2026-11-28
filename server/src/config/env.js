@@ -11,8 +11,8 @@ module.exports = {
   COOKIE_SECRET: process.env.COOKIE_SECRET || 'wedwish_cookie_signing_secret_hash_987654321',
   EMAIL_FROM: process.env.EMAIL_FROM || 'wahwahproductionhouse@gmail.com',
   EMAIL_PASSWORD: process.env.EMAIL_PASSWORD || 'kngj ylri yipl nwyn',
-  ADMIN_NAME: process.env.ADMIN_NAME || 'WedWish Platform Admin',
-  ADMIN_EMAIL: process.env.ADMIN_EMAIL || 'admin@wedwish.com',
+  ADMIN_NAME: process.env.ADMIN_NAME || 'Platform Admin',
+  ADMIN_EMAIL: process.env.ADMIN_EMAIL || 'admin@weddingregistry.internal',
   ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'AdminPass@123456',
   ADMIN_PHONE: process.env.ADMIN_PHONE || '+919876543210',
 };

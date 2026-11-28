@@ -10,7 +10,7 @@ export const ProtectedRoute = ({ requireTenant = true }) => {
       <div className="min-h-screen flex items-center justify-center bg-ivory">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-champagne-400 border-t-burgundy-800 rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="font-serif text-burgundy-900 font-medium">Entering WedWish Workspace...</p>
+          <p className="font-serif text-burgundy-900 font-medium">Entering Wedding Workspace...</p>
         </div>
       </div>
     );

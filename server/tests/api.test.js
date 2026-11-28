@@ -19,7 +19,7 @@ afterAll(async () => {
   await mongoServer.stop();
 });
 
-describe('WedWish Free Multi-Tenant SaaS Platform API Test Suite', () => {
+describe('Wedding Registry Multi-Tenant SaaS Platform API Test Suite', () => {
   let user1Token, user1Id, tenant1Id, tenant1Slug, gift1Id;
   let user2Token, user2Id, tenant2Id, tenant2Slug, gift2Id;
 

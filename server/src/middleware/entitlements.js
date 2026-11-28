@@ -1,6 +1,6 @@
 /**
  * Centralized Entitlement Middleware
- * WedWish is a 100% Free platform: all features, gifts, analytics, and exports are freely unlocked.
+ * 100% Free platform: all features, gifts, analytics, and exports are freely unlocked.
  */
 
 const checkGiftLimit = (req, res, next) => {

@@ -6,7 +6,7 @@ const generateQRCodeDataURL = async (text, options = {}) => {
       width: options.width || 400,
       margin: options.margin || 2,
       color: {
-        dark: options.darkColor || '#6E1B2E', // WedWish luxury burgundy
+        dark: options.darkColor || '#6E1B2E', // Luxury burgundy
         light: options.lightColor || '#FFFFFF',
       },
       errorCorrectionLevel: 'H',

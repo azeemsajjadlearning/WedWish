@@ -40,7 +40,7 @@ export const DashboardLayout = () => {
           <div className="w-8 h-8 rounded-full bg-burgundy-900 border border-champagne-400 flex items-center justify-center">
             <Gift className="w-4 h-4 text-champagne-300" />
           </div>
-          <span className="font-serif font-bold text-lg text-burgundy-900">WedWish</span>
+          <span className="font-serif font-bold text-lg text-burgundy-900">Wedding Hub</span>
         </Link>
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -64,7 +64,7 @@ export const DashboardLayout = () => {
                 <Gift className="w-4 h-4 text-champagne-300" />
               </div>
               <span className="text-xl font-serif font-bold text-burgundy-900">
-                Wed<span className="text-champagne-600">Wish</span>
+                Wedding <span className="text-champagne-600">Registry</span>
               </span>
             </Link>
 

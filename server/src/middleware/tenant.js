@@ -32,7 +32,7 @@ const resolveTenant = async (req, res, next) => {
     if (tenant.status === 'suspended') {
       return res.status(403).json({
         success: false,
-        error: 'This wedding workspace has been suspended. Please contact WedWish platform support.',
+        error: 'This wedding workspace has been suspended. Please contact platform support.',
       });
     }
 

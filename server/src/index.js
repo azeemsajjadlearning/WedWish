@@ -24,7 +24,7 @@ const startServer = async () => {
     const PORT = env.PORT || 5001;
     server = app.listen(PORT, () => {
       console.log(`\n======================================================`);
-      console.log(`  💍 WedWish SaaS Multi-Tenant Platform Server Running `);
+      console.log(`  💍 Wedding Gift Registry Platform Server Running `);
       console.log(`  🌐 Port: ${PORT}`);
       console.log(`  🚀 Environment: ${env.NODE_ENV}`);
       console.log(`  🔗 API: http://localhost:${PORT}/api/v1/health`);
@@ -38,7 +38,7 @@ const startServer = async () => {
 
 // Graceful Shutdown handlers
 const shutdown = async (signal) => {
-  console.log(`\n🛑 Received ${signal}. Gracefully shutting down WedWish server...`);
+  console.log(`\n🛑 Received ${signal}. Gracefully shutting down server...`);
   if (server) {
     server.close(async () => {
       console.log('HTTP server closed.');

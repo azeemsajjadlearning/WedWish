@@ -54,7 +54,7 @@ const seedAdmin = async () => {
   const passwordHash = await bcrypt.hash(env.ADMIN_PASSWORD, salt);
 
   const adminUser = await User.create({
-    name: env.ADMIN_NAME || 'WedWish Super Admin',
+    name: env.ADMIN_NAME || 'Platform Super Admin',
     email: env.ADMIN_EMAIL.toLowerCase().trim(),
     phone: env.ADMIN_PHONE || '',
     passwordHash,
@@ -70,8 +70,8 @@ const seedSettings = async () => {
   const existingSettings = await PlatformSettings.findOne();
   if (!existingSettings) {
     await PlatformSettings.create({
-      platformName: 'WedWish',
-      supportEmail: 'support@wedwish.com',
+      platformName: 'Wedding Gift Registry',
+      supportEmail: 'support@weddingregistry.internal',
       defaultCurrency: 'INR',
       defaultTrialDuration: 0,
       maintenanceMode: false,
@@ -82,7 +82,7 @@ const seedSettings = async () => {
 
 const runSeed = async () => {
   try {
-    console.log('🌱 Starting WedWish database seeding...');
+    console.log('🌱 Starting database seeding...');
     await connectDB();
     await seedPlans();
     await seedAdmin();

@@ -12,7 +12,7 @@ export const TermsPage = () => {
         </h1>
         <div className="prose prose-neutral max-w-none text-sm leading-relaxed text-neutral-700 space-y-6">
           <p>
-            Welcome to <strong>WedWish</strong> ("we", "our", or "us"). By accessing or using our multi-tenant SaaS wedding gift registry platform, you agree to be bound by these Terms & Conditions.
+            Welcome to the Wedding Gift Registry platform ("we", "our", or "us"). By accessing or using our wedding gift registry platform, you agree to be bound by these Terms & Conditions.
           </p>
 
           <h3 className="text-lg font-serif font-bold text-burgundy-900">1. Account Registration & Tenant Workspaces</h3>
@@ -22,7 +22,7 @@ export const TermsPage = () => {
 
           <h3 className="text-lg font-serif font-bold text-burgundy-900">2. Registry Content & Wishlists</h3>
           <p>
-            Couples may add gift items, descriptions, and reference links. WedWish does not directly manufacture, sell, or ship third-party physical goods listed on couple registries. Guests are responsible for purchasing the claimed item from appropriate third-party retailers if applicable.
+            Couples may add gift items, descriptions, and reference links. The platform does not directly manufacture, sell, or ship third-party physical goods listed on couple registries. Guests are responsible for purchasing the claimed item from appropriate third-party retailers if applicable.
           </p>
 
           <h3 className="text-lg font-serif font-bold text-burgundy-900">3. Subscriptions & Payments</h3>
@@ -32,7 +32,7 @@ export const TermsPage = () => {
 
           <h3 className="text-lg font-serif font-bold text-burgundy-900">4. Multi-Tenant Security & Isolation</h3>
           <p>
-            WedWish enforces strict database tenancy isolation. Unauthorized attempts to access other wedding accounts, bypass subscription entitlements, or tamper with guest claim concurrency are strictly prohibited.
+            The platform enforces strict database tenancy isolation. Unauthorized attempts to access other wedding accounts, bypass subscription entitlements, or tamper with guest claim concurrency are strictly prohibited.
           </p>
         </div>
       </div>

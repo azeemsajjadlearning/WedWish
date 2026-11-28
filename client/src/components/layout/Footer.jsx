@@ -14,11 +14,11 @@ export const Footer = () => {
                 <Gift className="w-5 h-5 text-champagne-400" />
               </div>
               <span className="text-2xl font-serif font-bold text-champagne-300">
-                Wed<span className="text-white">Wish</span>
+                Wedding <span className="text-white">Registry</span>
               </span>
             </div>
             <p className="text-sm text-neutral-400 leading-relaxed">
-              India's 100% free multi-tenant wedding gift registry platform. Thoughtful wishlists, zero duplicate gifts, and heartfelt blessings.
+              A 100% free wedding gift registry platform. Thoughtful wishlists, zero duplicate gifts, and heartfelt blessings for couples and guests.
             </p>
             <div className="flex items-center gap-2 text-xs text-champagne-400 font-medium">
               <Sparkles className="w-4 h-4" />
@@ -72,7 +72,7 @@ export const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
-          <p>© {new Date().getFullYear()} WedWish Inc. Free for couples worldwide.</p>
+          <p>© {new Date().getFullYear()} Wedding Gift Registry. Free for couples and guests worldwide.</p>
           <div className="flex items-center gap-1">
             <span>Made with</span>
             <Heart className="w-3.5 h-3.5 text-burgundy-500 fill-burgundy-500" />

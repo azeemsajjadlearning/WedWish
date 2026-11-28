@@ -197,7 +197,7 @@ export const PublicRegistryPage = () => {
         
         <p className="text-sm text-neutral-600 max-w-md mb-6">
           {isNetwork
-            ? 'Could not connect to the WedWish registry service. Please check your internet connection or click Try Again.'
+            ? 'Could not connect to the wedding registry service. Please check your internet connection or click Try Again.'
             : isUnpublished
             ? 'The couple has not made this registry public yet. Please check back soon or contact the couple.'
             : error?.message || 'This wedding registry is either private, unpublished, or the link provided is invalid.'}
@@ -217,7 +217,7 @@ export const PublicRegistryPage = () => {
             to="/"
             className="px-6 py-2.5 rounded-xl bg-burgundy-900 text-champagne-200 font-semibold text-sm hover:bg-burgundy-950 transition-colors shadow-sm"
           >
-            Return to WedWish Home
+            Return to Registry Home
           </Link>
         </div>
       </div>
@@ -250,12 +250,6 @@ export const PublicRegistryPage = () => {
             <span className="text-xs font-semibold text-neutral-500 hidden sm:inline">
               Wedding Wishlist
             </span>
-            <Link
-              to="/"
-              className="text-xs font-serif font-semibold text-burgundy-900 hover:text-burgundy-700 underline"
-            >
-              Powered by WedWish
-            </Link>
           </div>
         </div>
       </header>
@@ -630,11 +624,8 @@ export const PublicRegistryPage = () => {
         <p className="font-serif text-sm font-semibold text-burgundy-900 mb-1">
           {wedding.brideName} & {wedding.groomName}'s Wedding Registry
         </p>
-        <p>
-          Celebration Registry powered by{' '}
-          <Link to="/" className="text-burgundy-800 font-bold hover:underline">
-            WedWish
-          </Link>
+        <p className="text-neutral-500">
+          Curated gift registry with love and heartfelt blessings for the couple.
         </p>
       </footer>
     </div>

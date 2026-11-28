@@ -40,7 +40,7 @@ export const ResetPasswordPage = () => {
           <div className="w-11 h-11 rounded-full bg-burgundy-900 border border-champagne-400 flex items-center justify-center shadow-lg">
             <Gift className="w-5 h-5 text-champagne-300" />
           </div>
-          <span className="text-2xl font-serif font-bold text-burgundy-900">WedWish</span>
+          <span className="text-2xl font-serif font-bold text-burgundy-900">Wedding Registry</span>
         </Link>
         <h2 className="text-2xl sm:text-3xl font-serif font-bold text-burgundy-900">
           Set New Password

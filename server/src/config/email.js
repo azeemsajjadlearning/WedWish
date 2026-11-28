@@ -12,7 +12,7 @@ const transporter = nodemailer.createTransport({
 const sendEmail = async ({ to, subject, html, text }) => {
   try {
     const info = await transporter.sendMail({
-      from: `"WedWish" <${env.EMAIL_FROM}>`,
+      from: `"Wedding Registry" <${env.EMAIL_FROM}>`,
       to,
       subject,
       text: text || (html ? html.replace(/<[^>]+>/g, '') : ''),

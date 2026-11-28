@@ -103,10 +103,10 @@ export const WeddingOnboardingPage = () => {
         }));
         toast.success('Product image detected and loaded!');
       } else {
-        toast.info('No product image detected. WedWish default gift image will be used.');
+        toast.info('No product image detected. Default gift image will be used.');
       }
     } catch {
-      toast.info('Could not auto-fetch image. WedWish default gift image will be used.');
+      toast.info('Could not auto-fetch image. Default gift image will be used.');
     } finally {
       setFetchingProductImage(false);
     }
@@ -593,7 +593,7 @@ export const WeddingOnboardingPage = () => {
                     <p className="text-[11px] text-neutral-500 truncate mt-0.5">
                       {formData.firstGift.imageUrl
                         ? formData.firstGift.imageUrl
-                        : 'If no product link or image is detected, WedWish applies this elegant gift photo.'}
+                        : 'If no product link or image is detected, an elegant gift photo is automatically applied.'}
                     </p>
                   </div>
                   {formData.firstGift.imageUrl && (

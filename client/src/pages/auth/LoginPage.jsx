@@ -41,7 +41,7 @@ export const LoginPage = () => {
             <Gift className="w-6 h-6 text-champagne-300" />
           </div>
           <span className="text-3xl font-serif font-bold text-burgundy-900">
-            Wed<span className="text-champagne-600">Wish</span>
+            Wedding <span className="text-champagne-600">Registry</span>
           </span>
         </Link>
         <h2 className="text-center text-3xl font-serif font-bold text-burgundy-900 tracking-tight">

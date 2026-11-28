@@ -105,7 +105,7 @@ const exportClaimsCSV = async (req, res, next) => {
 
     const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\r\n');
 
-    const fileName = `wedwish-claims-${tenant.slug}-${new Date().toISOString().slice(0, 10)}.csv`;
+    const fileName = `wedding-claims-${tenant.slug}-${new Date().toISOString().slice(0, 10)}.csv`;
 
     res.setHeader('Content-Type', 'text/csv');
     res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);

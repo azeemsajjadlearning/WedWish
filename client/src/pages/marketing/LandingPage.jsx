@@ -80,7 +80,7 @@ export const LandingPage = () => {
               Simple 3-Step Process
             </span>
             <h2 className="text-3xl sm:text-4xl font-serif font-bold text-burgundy-900 mt-2">
-              How WedWish Works for Couples & Guests
+              How It Works for Couples & Guests
             </h2>
           </div>
 
@@ -157,7 +157,7 @@ export const LandingPage = () => {
                   The Taj Palace, New Delhi • Wishlist Active
                 </p>
                 <div className="mt-4 pt-4 border-t border-champagne-100 flex items-center justify-between">
-                  <span className="text-xs font-mono text-neutral-600">wedwish.com/w/priya-weds-rahul</span>
+                  <span className="text-xs font-mono text-neutral-600">/w/priya-weds-rahul</span>
                   <Link
                     to="/register"
                     className="text-xs font-bold text-burgundy-800 hover:text-burgundy-950 underline"
@@ -182,7 +182,7 @@ export const LandingPage = () => {
                   Umaid Bhawan Palace, Jodhpur • Wishlist Active
                 </p>
                 <div className="mt-4 pt-4 border-t border-champagne-100 flex items-center justify-between">
-                  <span className="text-xs font-mono text-neutral-600">wedwish.com/w/ananya-weds-kabir</span>
+                  <span className="text-xs font-mono text-neutral-600">/w/ananya-weds-kabir</span>
                   <Link
                     to="/register"
                     className="text-xs font-bold text-burgundy-800 hover:text-burgundy-950 underline"
@@ -206,7 +206,7 @@ export const LandingPage = () => {
             Every Single Feature Included. No Subscriptions, Ever.
           </h2>
           <p className="text-sm text-neutral-600 mt-2 max-w-xl mx-auto">
-            WedWish was created to bring pure joy to weddings. We never charge couples or guests — enjoy every capability without restrictions.
+            This wedding gift registry was created to bring pure joy to weddings. We never charge couples or guests — enjoy every capability without restrictions.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12 max-w-5xl mx-auto text-left">
@@ -269,12 +269,12 @@ export const LandingPage = () => {
           <div className="space-y-4">
             {[
               {
-                q: 'Is WedWish really 100% free?',
-                a: 'Yes! WedWish is completely free for all couples and their guests. There are no subscriptions, no payment processing fees, and no feature paywalls.',
+                q: 'Is this wedding registry really 100% free?',
+                a: 'Yes! The registry is completely free for all couples and their guests. There are no subscriptions, no payment processing fees, and no feature paywalls.',
               },
               {
-                q: 'How does WedWish prevent duplicate gift purchases?',
-                a: 'When a guest clicks "Claim This Gift" and confirms, MongoDB atomically marks the item as claimed in real time. It is immediately updated so no other guest can claim it.',
+                q: 'How does the registry prevent duplicate gift purchases?',
+                a: 'When a guest clicks "Claim This Gift" and confirms, the system atomically marks the item as claimed in real time. It is immediately updated so no other guest can claim it.',
               },
               {
                 q: 'Are guest phone numbers visible to the public?',
@@ -282,7 +282,7 @@ export const LandingPage = () => {
               },
               {
                 q: 'Can I print QR codes on our physical wedding invitation cards?',
-                a: 'Yes! WedWish generates a high-resolution QR code that can be downloaded as a crisp PNG or printed directly as a royal table card.',
+                a: 'Yes! The platform generates a high-resolution QR code that can be downloaded as a crisp PNG or printed directly as a royal table card.',
               },
             ].map((faq, idx) => (
               <div key={idx} className="bg-white rounded-2xl p-6 border border-champagne-300 shadow-sm">

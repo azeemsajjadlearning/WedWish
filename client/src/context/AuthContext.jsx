@@ -10,7 +10,7 @@ export const AuthProvider = ({ children }) => {
 
   const fetchCurrentUser = async () => {
     try {
-      const token = localStorage.getItem('wedwish_access_token');
+      const token = localStorage.getItem('registry_auth_token');
       if (!token) {
         setLoading(false);
         return;
@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
         setTenant(res.data.data.tenant);
       }
     } catch (err) {
-      localStorage.removeItem('wedwish_access_token');
+      localStorage.removeItem('registry_auth_token');
       setUser(null);
       setTenant(null);
     } finally {
@@ -37,7 +37,7 @@ export const AuthProvider = ({ children }) => {
     const res = await apiClient.post('/auth/login', { email, password });
     if (res.data.success) {
       const { user: loggedInUser, accessToken } = res.data.data;
-      localStorage.setItem('wedwish_access_token', accessToken);
+      localStorage.setItem('registry_auth_token', accessToken);
       setUser(loggedInUser);
       // Fetch tenant info
       await fetchCurrentUser();
@@ -50,7 +50,7 @@ export const AuthProvider = ({ children }) => {
     const res = await apiClient.post('/auth/register', formData);
     if (res.data.success) {
       const { user: registeredUser, accessToken } = res.data.data;
-      localStorage.setItem('wedwish_access_token', accessToken);
+      localStorage.setItem('registry_auth_token', accessToken);
       setUser(registeredUser);
       setTenant(null);
       return registeredUser;
@@ -64,7 +64,7 @@ export const AuthProvider = ({ children }) => {
     } catch (err) {
       // Continue client cleanup even if network fails
     }
-    localStorage.removeItem('wedwish_access_token');
+    localStorage.removeItem('registry_auth_token');
     setUser(null);
     setTenant(null);
   };

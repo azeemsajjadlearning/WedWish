@@ -11,7 +11,7 @@ export const ContactPage = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
-    toast.success('Your message has been sent to WedWish Support.');
+    toast.success('Your message has been sent to our Support Concierge.');
   };
 
   return (
@@ -20,7 +20,7 @@ export const ContactPage = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
         <div className="text-center mb-12">
           <h1 className="text-3xl sm:text-4xl font-serif font-bold text-burgundy-900">
-            Contact WedWish Support
+            Contact Support & Concierge
           </h1>
           <p className="text-sm text-neutral-600 mt-2">
             Have questions about wedding registries, subscriptions, or bespoke royal themes? We're here for you.
@@ -37,7 +37,7 @@ export const ContactPage = () => {
             <div className="space-y-4 text-xs sm:text-sm text-neutral-700">
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-burgundy-800" />
-                <span>support@wedwish.com</span>
+                <span>support@weddingregistry.internal</span>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-burgundy-800" />

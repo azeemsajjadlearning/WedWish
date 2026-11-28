@@ -76,13 +76,13 @@ const register = async (req, res, next) => {
       // Send welcome email
       await sendEmail({
         to: user.email,
-        subject: 'Welcome to WedWish — Your Dream Wedding Registry',
+        subject: 'Welcome to Your Wedding Gift Registry',
         html: `
           <div style="font-family: sans-serif; padding: 20px; color: #333;">
-            <h2 style="color: #6E1B2E;">Welcome to WedWish, ${user.name}!</h2>
+            <h2 style="color: #6E1B2E;">Welcome to your Wedding Gift Registry, ${user.name}!</h2>
             <p>We are delighted to accompany you on your wedding journey. Create your personalized wishlist, share your registry with loved ones, and receive their heartfelt blessings.</p>
             <p><a href="${req.headers.origin || 'http://localhost:5173'}/onboarding" style="display: inline-block; background-color: #6E1B2E; color: #fff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">Start Your Wedding Registry</a></p>
-            <p>Warmest regards,<br>The WedWish Team</p>
+            <p>Warmest regards,<br>The Wedding Registry Team</p>
           </div>
         `,
       });
@@ -92,7 +92,7 @@ const register = async (req, res, next) => {
 
     return res.status(201).json({
       success: true,
-      message: 'Account created successfully! Welcome to WedWish.',
+      message: 'Account created successfully! Welcome to your wedding registry.',
       data: {
         user: user.toJSON(),
         accessToken,
@@ -225,11 +225,11 @@ const forgotPassword = async (req, res, next) => {
 
     await sendEmail({
       to: user.email,
-      subject: 'Reset your WedWish Password',
+      subject: 'Reset your Wedding Registry Password',
       html: `
         <div style="font-family: sans-serif; padding: 20px;">
           <h2 style="color: #6E1B2E;">Password Reset Request</h2>
-          <p>You requested to reset your password for WedWish. Click the button below to set a new password:</p>
+          <p>You requested to reset your password for your wedding registry account. Click the button below to set a new password:</p>
           <p><a href="${resetUrl}" style="display: inline-block; background-color: #6E1B2E; color: #fff; padding: 12px 24px; text-decoration: none; border-radius: 6px;">Reset Password</a></p>
           <p>This link expires in 1 hour. If you did not request this, you can safely ignore this email.</p>
         </div>

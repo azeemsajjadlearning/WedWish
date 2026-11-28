@@ -18,10 +18,10 @@ export const Navbar = () => {
           </div>
           <div>
             <span className="text-2xl font-serif font-bold text-burgundy-900 tracking-tight">
-              Wed<span className="text-champagne-600">Wish</span>
+              Wedding <span className="text-champagne-600">Registry</span>
             </span>
             <span className="block text-[10px] tracking-widest text-neutral-500 uppercase font-sans -mt-1 font-semibold">
-              Free Wedding Registry
+              Curated Gift Wishlist
             </span>
           </div>
         </Link>

@@ -20,7 +20,7 @@ router.get('/health', (req, res) => {
   res.status(200).json({
     status: 'healthy',
     timestamp: new Date().toISOString(),
-    service: 'WedWish Free Multi-Tenant API',
+    service: 'Wedding Gift Registry API',
     version: '1.0.0',
   });
 });

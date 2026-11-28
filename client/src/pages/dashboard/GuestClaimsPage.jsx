@@ -53,7 +53,7 @@ export const GuestClaimsPage = () => {
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', `wedwish-claims-${tenant?.slug}-${Date.now()}.csv`);
+      link.setAttribute('download', `wedding-claims-${tenant?.slug}-${Date.now()}.csv`);
       document.body.appendChild(link);
       link.click();
       link.remove();

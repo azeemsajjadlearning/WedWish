@@ -122,7 +122,7 @@ app.get('*', (req, res) => {
   if (fs.existsSync(indexPath)) {
     return res.sendFile(indexPath);
   }
-  return res.status(200).send(`<!doctype html><html><head><meta http-equiv="refresh" content="0; url=/" /></head><body>Redirecting to WedWish...</body></html>`);
+  return res.status(200).send(`<!doctype html><html><head><meta http-equiv="refresh" content="0; url=/" /></head><body>Redirecting to Wedding Registry...</body></html>`);
 });
 
 // Centralized error handling middleware
